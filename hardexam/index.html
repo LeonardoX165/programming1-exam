@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<meta http-equiv="Content-Language" content="en">
+<title>Programming 1 (Lab): Challenge Exam</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+
+:root{--primary:#0f6cbf;--primary-d:#0c589c;--body:#1d2125;--muted:#6a737b;--border:#dee2e6;--light:#f8f9fa;--sec:#ced4da;--danger:#ca3120;--assess:#f90086}
+*{box-sizing:border-box}
+html{font-size:100%}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans","Liberation Sans",sans-serif;font-size:.9375rem;font-weight:400;line-height:1.5;color:var(--body);background:#fff;-webkit-user-select:none;user-select:none}
+input,textarea{-webkit-user-select:text;user-select:text}
+a{color:var(--primary);text-decoration:none}
+a:hover{color:var(--primary-d);text-decoration:underline}
+h1,h2,h3,h4,h5{font-weight:700;line-height:1.2;margin:0 0 .5rem}
+.btn{display:inline-block;font-weight:400;text-align:center;vertical-align:middle;border:1px solid transparent;padding:.375rem .75rem;font-size:.9375rem;line-height:1.5;border-radius:.5rem;cursor:pointer;font-family:inherit;transition:color .15s,background-color .15s,border-color .15s}
+.btn-primary{color:#fff;background:var(--primary);border-color:var(--primary)}
+.btn-primary:hover{background:#0c5ba1;border-color:#0b5596}
+.btn-secondary{color:var(--body);background:var(--sec);border-color:var(--sec)}
+.btn-secondary:hover{background:#b8c1ca;border-color:#b1bbc4}
+.btn:focus,.qnbutton:focus,a:focus{outline:0;box-shadow:0 0 0 .2rem rgba(15,108,191,.75)}
+/* navbar */
+.navbar{position:fixed;top:0;left:0;right:0;height:60px;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.08);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 1rem;z-index:1030}
+.brand{font-size:1.6rem;font-weight:700;color:var(--body);white-space:nowrap;letter-spacing:.01em}
+.primary-nav{display:flex;height:60px}
+.primary-nav span{display:flex;align-items:center;padding:0 .5rem;margin:0 .25rem;color:var(--body);border-bottom:3px solid transparent;cursor:default}
+.primary-nav span.active{border-bottom-color:var(--primary)}
+.navright{margin-left:auto;display:flex;align-items:center;gap:.75rem}
+.icon-btn{width:36px;height:36px;display:grid;place-items:center;color:var(--body);opacity:.85}
+.avatar{width:35px;height:35px;border-radius:50%;background:#e9ecef;color:#495057;display:grid;place-items:center;font-size:.8rem;font-weight:700}
+.caret{border-top:.3em solid;border-right:.3em solid transparent;border-left:.3em solid transparent;display:inline-block;margin-left:4px;vertical-align:.15em}
+/* page */
+#page{padding-top:60px;transition:margin-right .3s}
+body.drawer-open #page{margin-right:315px}
+.page-inner{max-width:830px;margin:0 auto;padding:1.5rem 1.25rem 3rem}
+.page-header h1.course{font-size:1.875rem;margin:.75rem 0 1rem}
+.secondary-nav{display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:1.5rem;overflow-x:auto}
+.secondary-nav span{padding:.5rem 1rem;color:var(--body);border-bottom:3px solid transparent;white-space:nowrap;cursor:default}
+.secondary-nav span.active{border-bottom-color:var(--primary)}
+.breadcrumb{font-size:.9375rem;margin-bottom:.5rem;color:var(--muted)}
+.breadcrumb a{color:var(--primary)}
+.activity-header{display:flex;align-items:center;gap:.75rem;margin-bottom:1rem}
+.activityiconcontainer{width:52px;height:52px;border-radius:.5rem;background:var(--assess);display:grid;place-items:center;flex:none}
+.activity-header .lbl{font-size:.8203125rem;color:var(--muted);text-transform:uppercase;letter-spacing:.02em}
+.activity-header h2{font-size:1.875rem;margin:0}
+.activity-dates{font-size:.9375rem;margin:0 0 1rem;padding:0 0 1rem;border-bottom:1px solid var(--border)}
+.activity-dates div{margin-bottom:.15rem}
+.activity-dates strong{font-weight:700}
+.intro p{margin:0 0 .5rem}
+.quizinfo{text-align:center;margin:1.5rem 0}
+.quizinfo p{margin:0 0 .5rem}
+.quizattempt{text-align:center;margin-bottom:1.5rem}
+h3.attempts{font-size:1.40625rem;margin:2rem 0 .75rem}
+table.generaltable{width:100%;border-collapse:collapse;margin-bottom:1rem;font-size:.9375rem}
+.generaltable th,.generaltable td{padding:.75rem;border-top:1px solid var(--border);vertical-align:top;text-align:left}
+.generaltable thead th{border-bottom:2px solid var(--border);font-weight:700}
+.generaltable tbody tr:nth-of-type(odd){background:rgba(0,0,0,.03)}
+.generaltable .statedetails{display:block;font-size:.8203125rem;color:var(--muted)}
+.feedback{text-align:center;font-size:1.171875rem;margin:1rem 0}
+/* question */
+.que{display:flex;gap:1rem;margin-bottom:1.5rem;position:relative}
+.que .info{flex:0 0 7.5em;background:var(--light);border:1px solid #cad0d7;border-radius:.5rem;padding:.5em;font-size:.8203125rem;align-self:flex-start}
+.que h3.no{font-size:.8rem;font-weight:400;margin:0 0 .5em;line-height:1.2}
+.que h3.no .qno{font-size:1.5em;font-weight:700;display:block}
+.que .state,.que .grade{margin-bottom:.25em}
+.questionflag{display:flex;align-items:center;gap:.25rem;color:var(--primary);cursor:pointer;background:none;border:0;padding:0;font:inherit;font-size:.8203125rem;text-align:left}
+.questionflag:hover{text-decoration:underline}
+.questionflag svg{flex:none}
+.que .content{flex:1;min-width:0}
+.formulation{background:#e7f3f5;border:1px solid #b8dce2;color:#001a1e;border-radius:.5rem;padding:.75rem 1rem 1rem;margin-bottom:.5em}
+.qtext{margin-bottom:1rem}
+.qtext p{margin:0 0 .5rem}
+.qtext pre{background:#fff;border:1px solid #b8dce2;border-radius:.25rem;padding:.6rem .8rem;margin:.5rem 0 0;font-family:SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;font-size:.875rem;line-height:1.5;overflow-x:auto;white-space:pre;color:#001a1e}
+.prompt{margin-bottom:.25rem}
+.answer div.r0,.answer div.r1{display:flex;align-items:flex-start;padding:.3em 0 .3em .5em;margin:0;border-radius:.25rem}
+.answer input[type=radio]{margin:.3em .5em 0 0;flex:none;width:1em;height:1em}
+.answer label{display:flex;gap:.25rem;cursor:pointer}
+.answernumber{flex:none;min-width:1.3em}
+.answer .ans{white-space:pre-wrap;font-family:inherit}
+.answer code{font-family:SFMono-Regular,Menlo,Monaco,Consolas,"Courier New",monospace;font-size:.875rem}
+.ablock .clearchoice{margin-top:.25rem;font-size:.9375rem}
+.ablock.short{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.form-control{display:inline-block;width:auto;min-width:220px;padding:.375rem .75rem;font-size:.9375rem;line-height:1.5;color:#495057;background:#fff;border:1px solid #8f959e;border-radius:.5rem;font-family:inherit}
+.form-control:focus{border-color:#88b6df;outline:0;box-shadow:0 0 0 .2rem rgba(15,108,191,.75)}
+.submitbtns{display:flex;justify-content:flex-end;gap:.5rem;margin:1rem 0}
+/* timer */
+#quiz-timer-wrapper{display:flex;justify-content:flex-end;align-items:center;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.exit-count{border:1px solid var(--danger);background:#fbe6e3;color:var(--danger);border-radius:.5rem;padding:.25rem .6rem;font-weight:700;font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+.exit-count[hidden]{display:none}
+#quiz-timer{border:1px solid #cad0d7;border-radius:.5rem;padding:.25rem .5rem;display:flex;align-items:center;gap:.5rem;background:#fff}
+#quiz-timer.timeleft-low{background:var(--danger);color:#fff;border-color:var(--danger)}
+#quiz-timer .btn{padding:.1rem .5rem;font-size:.8203125rem}
+#quiz-time-left{font-variant-numeric:tabular-nums}
+/* drawer */
+.drawer{position:fixed;top:60px;right:0;bottom:0;width:315px;background:var(--light);border-left:1px solid var(--border);overflow-y:auto;z-index:1000;transform:translateX(100%);transition:transform .3s}
+body.drawer-open .drawer{transform:none}
+.drawerheader{display:flex;justify-content:flex-end;padding:.5rem}
+.drawer .block{background:#fff;border:1px solid var(--border);border-radius:.5rem;margin:0 .75rem 1rem;padding:1rem 1.25rem}
+.drawer .block h5{font-size:1.171875rem;margin:0 0 1rem}
+.qn_buttons{display:flex;flex-wrap:wrap;gap:0}
+.qnbutton{position:relative;display:inline-block;width:30px;height:40px;margin:0 .3rem .6rem 0;border:1px solid #8f959e;border-radius:3px;background:#fff;color:var(--body);font-size:.9375rem;text-align:center;line-height:1;padding:0;overflow:hidden;cursor:default}
+.qnbutton .thispageholder{position:absolute;inset:0;border-radius:2px}
+.qnbutton.thispage .thispageholder{border:2px solid var(--body)}
+.qnbutton .trafficlight{position:absolute;left:0;right:0;bottom:0;height:12px;background:#fff;border-top:1px solid #8f959e}
+.qnbutton.answersaved .trafficlight{background:#8f959e}
+.qnbutton .accesshide{position:absolute;left:-10000px}
+.qnbutton .num{display:block;padding-top:5px}
+.qnbutton.flagged .flagstate{position:absolute;top:0;right:0;width:0;height:0;border-style:solid;border-width:0 10px 10px 0;border-color:transparent var(--danger) transparent transparent}
+.othernav{margin-top:.5rem}
+.othernav a{display:block;margin-bottom:.5rem;cursor:pointer}
+.drawer-toggler{position:fixed;right:0;top:76px;z-index:999}
+.drawer-toggler .btn{background:#fff;border:1px solid var(--border);border-right:0;border-radius:.5rem 0 0 .5rem;box-shadow:0 .125rem .25rem rgba(0,0,0,.075)}
+body.drawer-open .drawer-toggler{display:none}
+/* modal */
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:1040;display:flex;align-items:flex-start;justify-content:center;padding:1.75rem 1rem;overflow-y:auto}
+.modal-backdrop[hidden]{display:none}
+.modal-content{background:#fff;border:1px solid rgba(0,0,0,.2);border-radius:.6rem;width:100%;max-width:500px;box-shadow:0 .25rem .5rem rgba(0,0,0,.2)}
+.modal-header{display:flex;align-items:center;justify-content:space-between;padding:1rem 1rem;border-bottom:1px solid var(--border)}
+.modal-header h5{font-size:1.40625rem;margin:0;font-weight:700}
+.modal-header .close{background:none;border:0;font-size:1.40625rem;line-height:1;color:#000;opacity:.5;cursor:pointer;padding:0 .25rem}
+.modal-body{padding:1rem}
+.modal-body p{margin:0 0 .75rem}
+.modal-body label{display:block;font-weight:700;margin:.75rem 0 .25rem}
+.modal-body .form-control{width:100%}
+.invalid-feedback{color:var(--danger);font-size:.8203125rem;margin-top:.25rem;min-height:1em}
+.modal-footer{display:flex;justify-content:flex-end;gap:.5rem;padding:.75rem;border-top:1px solid var(--border)}
+/* footer */
+#page-footer{border-top:1px solid var(--border);background:var(--light);color:var(--muted);font-size:.8203125rem;padding:1rem 1.25rem;text-align:center}
+@media (max-width:991.98px){body.drawer-open #page{margin-right:0}}
+@media (max-width:575.98px){.brand{font-size:1.3rem}}
+@media (max-width:575.98px){.que{flex-direction:column}.que .info{flex:none;width:100%;display:flex;flex-wrap:wrap;gap:.25rem 1rem;align-items:baseline}.que h3.no .qno{display:inline}.page-header h1.course{font-size:1.5rem}}
+@media print{body{display:none}}
+
+/* course page + review */
+.activity-list{list-style:none;margin:0;padding:0}
+.activity-item{display:flex;align-items:center;gap:.75rem;border:1px solid var(--border);border-radius:.5rem;padding:.85rem 1rem;margin-bottom:.75rem;background:#fff}
+.activity-item .activityiconcontainer{width:40px;height:40px}
+.activity-item .activityiconcontainer svg{width:22px;height:22px}
+.activity-item .an{font-size:1.05rem;font-weight:700}
+.activity-item .ameta{font-size:.8203125rem;color:var(--muted)}
+.activity-item .go{margin-left:auto}
+.course-section h3{font-size:1.40625rem;margin:0 0 1rem}
+.reviewsummary{width:100%;border-collapse:collapse;margin-bottom:1.5rem}
+.reviewsummary th,.reviewsummary td{border:1px solid var(--border);padding:.5rem .75rem;text-align:left;font-size:.9375rem}
+.reviewsummary th{background:var(--light);width:30%;font-weight:700}
+.que.correct .info{border-color:#357a32}.que.incorrect .info,.que.notanswered .info{border-color:#ca3120}
+.que .state.st-correct{color:#357a32;font-weight:700}.que .state.st-incorrect,.que .state.st-notanswered{color:#ca3120;font-weight:700}
+.answer .r-correct{background:#e6f2e5}.answer .r-wrong{background:#f8e1de}
+.answer .mark{margin-left:.5rem;font-weight:700}.answer .r-correct .mark{color:#357a32}.answer .r-wrong .mark{color:#ca3120}
+.outcome{background:#fcefdc;border:1px solid #f3cd8f;color:#1d2125;border-radius:.5rem;padding:.75rem 1rem;margin-top:.5rem}
+.outcome .rightanswer{margin:0}
+.ar-explain{background:#fff;border:1px solid #cad0d7;border-right:4px solid #ca3120;border-radius:.5rem;padding:.75rem 1rem;margin-top:.5rem;font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:1rem;line-height:1.8}
+.ar-explain b{display:block;color:#ca3120;margin-bottom:.15rem}
+.your-answer{margin-top:.25rem;font-size:.9375rem}
+.your-answer code{background:#fff;border:1px solid #b8dce2;border-radius:.25rem;padding:0 .35rem}
+.ok-ic{color:#357a32}.no-ic{color:#ca3120}
+</style>
+</head>
+<body>
+<nav class="navbar" aria-label="Site navigation">
+  <span class="brand">Programming 1 (Lab)</span>
+</nav>
+<div class="drawer-toggler" id="dtog" hidden><button class="btn" aria-label="Open block drawer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg></button></div>
+<aside class="drawer" id="drawer" aria-label="Quiz navigation" hidden>
+  <div class="drawerheader"><button class="btn" id="dclose" aria-label="Close block drawer" style="background:none;padding:.25rem .5rem;font-size:1.2rem;line-height:1">&times;</button></div>
+  <section class="block"><h5>Quiz navigation</h5><div class="qn_buttons" id="qnb"></div><div class="othernav" id="othernav"></div></section>
+</aside>
+<div id="page"><div class="page-inner"><div id="app"></div></div>
+<footer id="page-footer"><div id="loggedin">You are not logged in.</div><div style="margin-top:.35rem">Prepared by Eng.Ali Sammour</div></footer>
+</div>
+
+<div class="modal-backdrop" id="mStart" hidden><div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="mst"><div class="modal-header"><h5 id="mst">Start attempt</h5><button class="close" data-x="mStart" aria-label="Close">&times;</button></div>
+<form id="startf" novalidate><div class="modal-body"><h6 style="font-size:.9375rem;font-weight:700;margin:0 0 .25rem">Time limit</h6><p>Your attempt will have a time limit of 45 mins. When you start, the timer will begin to count down and cannot be paused. You must finish your attempt before it expires. Are you sure you wish to start now?</p>
+<label for="nm">Full name (first, father's and family name)</label><input class="form-control" id="nm" autocomplete="name" dir="auto"><div class="invalid-feedback" id="er"></div></div>
+<div class="modal-footer"><button class="btn btn-primary" type="submit">Start attempt</button><button class="btn btn-secondary" type="button" data-x="mStart">Cancel</button></div></form></div></div>
+
+<div class="modal-backdrop" id="mConfirm" hidden><div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="mct"><div class="modal-header"><h5 id="mct">Submit all your answers and finish?</h5><button class="close" data-x="mConfirm" aria-label="Close">&times;</button></div>
+<div class="modal-body"><p>Once you submit your answers, you won't be able to change them.</p><p id="unans" style="margin:0"></p></div>
+<div class="modal-footer"><button class="btn btn-primary" data-go="submit">Submit all and finish</button><button class="btn btn-secondary" data-x="mConfirm">Cancel</button></div></div></div>
+
+<script>
+{
+const SCRIPT_URL='https://script.google.com/macros/s/AKfycbzQazM-sIMN7NE5KYHFPC0omPMsC0M5hie46YFkduG02rW6cKKTyeLbbrYbglUCQRjVCw/exec';
+const DURATION=45*60,TOTAL=19;
+const EXAMS={"extreme": {"title": "Final Exam (Challenge)", "qs": [{"id": "extreme-1", "t": "mc", "q": "What is the SMALLEST positive whole number n that makes this code print A?", "code": "if (n % 7 == 3) {\n    if (n % 11 == 5) {\n        if (n % 2 == 0) System.out.println(\"A\");\n        else System.out.println(\"B\");\n    } else System.out.println(\"C\");\n} else System.out.println(\"D\");", "o": ["115", "38", "192", "3"]}, {"id": "extreme-2", "t": "mc", "q": "How many years y from 1 to 2400 (both included) make this code print true?", "code": "boolean leap = (y % 4 == 0 && y % 100 != 0) || y % 400 == 0;\nSystem.out.println(leap);", "o": ["600", "582", "576", "585"]}, {"id": "extreme-3", "t": "mc", "q": "price is a whole number. What is the LARGEST price for which the customer pays less than 500?", "code": "double pay;\nif (price >= 1000)\n    pay = price * 0.45;\nelse if (price >= 700)\n    pay = price * 0.65;\nelse if (price >= 500)\n    pay = price * 0.9;\nelse\n    pay = price;", "o": ["1111", "1110", "769", "1112"]}, {"id": "extreme-4", "t": "mc", "q": "The program printed 13. Which number did the user type?", "code": "Scanner input = new Scanner(System.in);\nint k = input.nextInt();\nSystem.out.println(k * 7 % 12 + k / 5 % 3);", "o": ["35", "47", "29", "59"]}, {"id": "extreme-5", "t": "mc", "q": "What is the SMALLEST whole number n greater than 1000 that makes this code print true?", "code": "System.out.println(n % 7 == 6 && n % 11 == 10 && n % 13 == 12);", "o": ["1001", "2001", "3002", "2002"]}, {"id": "extreme-6", "t": "mc", "q": "How many numbers n from 1 to 1000 (both included) make this code print true?", "code": "System.out.println((n % 3 == 0 || n % 5 == 0) && !(n % 7 == 0));", "o": ["466", "401", "400", "467"]}, {"id": "extreme-7", "t": "mc", "q": "What is printed?", "code": "String s = \"Hello\";\nSystem.out.println(s.charAt(s.length() - 1) + s.indexOf('l') + \"\" + s.lastIndexOf('l'));", "o": ["1133", "o23", "1143", "o2 3"]}, {"id": "extreme-8", "t": "mc", "q": "What is printed?", "code": "int v = 7;\nv = v++ + ++v * v-- - --v;\nSystem.out.println(v);", "o": ["81", "64", "72", "90"]}, {"id": "extreme-9", "t": "mc", "q": "What is the SMALLEST positive whole number n that makes this code print true?", "code": "System.out.println((int) Math.sqrt(n) == n / 10);", "o": ["80", "10", "81", "64"]}, {"id": "extreme-10", "t": "mc", "q": "What is printed?", "code": "char c = 'm';\nc -= 'a' - 'A';\nc += 2;\nSystem.out.println(c + \"\" + (int) c);", "o": ["O79", "M77", "o111", "N78"]}, {"id": "extreme-11", "t": "mc", "q": "How many whole prices from 1 to 1000 (both included) make the customer pay less than 300?", "code": "double pay;\nif (price >= 1000)\n    pay = price * 0.45;\nelse if (price >= 700)\n    pay = price * 0.65;\nelse if (price >= 500)\n    pay = price * 0.9;\nelse\n    pay = price;", "o": ["299", "499", "300", "554"]}, {"id": "extreme-12", "t": "mc", "q": "What is printed?", "code": "String s = \"Mississippi\";\nSystem.out.println(s.indexOf(\"ss\", s.indexOf(\"ss\") + 1) * s.lastIndexOf('s') - s.indexOf('p'));", "o": ["22", "19", "25", "16"]}, {"id": "extreme-13", "t": "mc", "q": "What is the SMALLEST positive whole number k that makes this code print 0?", "code": "System.out.println((k * k + k) % 7 + (k * 3) % 5);", "o": ["20", "6", "13", "34"]}, {"id": "extreme-14", "t": "mc", "q": "What is printed?", "code": "int a = 2, b = 3;\na += b++ * --a + a++;\nSystem.out.println(a + b);", "o": ["9", "10", "11", "12"]}, {"id": "extreme-15", "t": "fill", "q": "What is the SMALLEST positive whole number n that makes this code print true? (type the number only)", "code": "System.out.println(n % 9 == 4 && n / 9 % 9 == 4 && n / 81 == 4);"}, {"id": "extreme-16", "t": "fill", "q": "How many years y from 1600 to 2400 (both included) make this code print true? (type the number only)", "code": "boolean leap = (y % 4 == 0 && y % 100 != 0) || y % 400 == 0;\nSystem.out.println(leap);"}, {"id": "extreme-17", "t": "fill", "q": "What is the LARGEST whole number n smaller than 1000 that makes this code print true? (type the number only)", "code": "System.out.println(n % 13 == n / 13);"}, {"id": "extreme-18", "t": "fill", "q": "The program printed 2026. Which number did the user type? (type the number only)", "code": "Scanner input = new Scanner(System.in);\nint k = input.nextInt();\nSystem.out.println(k * 4 + k % 7);"}, {"id": "extreme-19", "t": "fill", "q": "How many numbers n from 1 to 500 (both included) make this code print A? (type the number only)", "code": "if (n % 3 == 1) {\n    if (n % 4 == 2) System.out.println(\"A\");\n    else System.out.println(\"B\");\n} else if (n % 5 == 0) System.out.println(\"A\");\nelse System.out.println(\"C\");"}]}};
+const PAGE={"mode": "single", "exams": ["extreme"]};
+const $=id=>document.getElementById(id),app=$('app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const norm=s=>String(s).trim().replace(/\s+/g,' ');
+const now=()=>Date.now();
+const fmtT=s=>{s=Math.max(0,Math.ceil(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h+':'+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0');};
+const longDate=t=>new Date(t).toLocaleString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+', '+new Date(t).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+const dur=s=>{s=Math.round(s);const m=Math.floor(s/60),x=s%60;return (m?m+' mins ':'')+x+' secs';};
+const LET='abcd';
+const ICON='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>';
+const FLAG='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>';
+const FLAGON='<svg width="14" height="14" viewBox="0 0 24 24" fill="#ca3120" stroke="#ca3120" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>';
+
+/* ---------- state: one record per exam ---------- */
+let E=null,S=null;            // current exam id, its state
+const skey=e=>'p1-exam-'+e;
+const loadS=e=>{try{return JSON.parse(localStorage.getItem(skey(e))||'null')||{history:[]}}catch(x){return {history:[]}}};
+const save=()=>{if(!E)return;try{localStorage.setItem(skey(E),JSON.stringify(S))}catch(x){}};
+const inAttempt=()=>S&&S.order&&!S.submitting;
+const qById=id=>EXAMS[E].qs.find(q=>q.id===id);
+const answered=id=>S.ans&&S.ans[id]!==undefined&&S.ans[id]!=='';
+function setUser(){const n=S&&S.name;$('loggedin').innerHTML=n?'You are logged in as '+esc(n):'You are not logged in.';}
+function drawer(on){document.body.classList.toggle('drawer-open',on);$('drawer').hidden=false;$('dtog').hidden=on;}
+function hideDrawer(){document.body.classList.remove('drawer-open');$('drawer').hidden=true;$('dtog').hidden=true;}
+const crumb=()=>`<div class="breadcrumb">${PAGE.mode==='course'?'<a href="#" data-go="course">Programming 1 (Lab)</a>':'<a>Programming 1 (Lab)</a>'}${E?' / <a href="#'+E+'" data-go="view">'+esc(EXAMS[E].title)+'</a>':''}</div>`;
+const actHeader=()=>`<div class="activity-header"><div class="activityiconcontainer">${ICON}</div><div><div class="lbl">Quiz</div><h2>${esc(EXAMS[E].title)}</h2></div></div>`;
+
+/* ---------- course page ---------- */
+function course(){
+  E=null;S=null;hideDrawer();setUser();
+  app.innerHTML=`<div class="breadcrumb"><a>Programming 1 (Lab)</a></div><div class="course-section"><h3>Final Exam</h3><ul class="activity-list">${PAGE.exams.map(id=>{const h=loadS(id).history||[];const g=h.filter(x=>typeof x.score==='number');return `<li class="activity-item"><div class="activityiconcontainer">${ICON}</div><div><div class="ameta">Quiz</div><a class="an" href="#${id}" data-open="${id}">${esc(EXAMS[id].title)}</a><div class="ameta">19 questions · Time limit: 45 mins${g.length?' · Highest grade: '+Math.max(...g.map(x=>x.score))+' / '+TOTAL:''}</div></div><button class="btn btn-secondary go" data-open="${id}">Open</button></li>`}).join('')}</ul></div>`;
+}
+
+/* ---------- view.php ---------- */
+function view(){
+  hideDrawer();setUser();
+  const h=S.history||[],g=h.filter(x=>typeof x.score==='number');
+  app.innerHTML=crumb()+actHeader()+`<div class="activity-dates"><div><strong>Opened:</strong> ${esc(longDate(new Date().setHours(8,0,0,0)))}</div></div>
+  <div class="intro"><p>The exam covers lectures 1 to 8. It has 19 questions: 14 multiple choice and 5 short answer. Questions are shown one per page and you cannot return to a previous question.</p><p>The exam runs in full screen. Leaving the quiz window is recorded and reported with your attempt.</p></div>
+  <div class="quizinfo"><p>Attempts allowed: Unlimited</p><p>Time limit: 45 mins</p><p>Grading method: Highest grade</p></div>
+  ${h.length?`<h3 class="attempts">Summary of your previous attempts</h3><table class="generaltable"><thead><tr><th>Attempt</th><th>State</th><th>Marks / ${TOTAL}.00</th><th>Review</th></tr></thead><tbody>${h.map((x,i)=>`<tr><td>${i+1}</td><td>Finished<span class="statedetails">Submitted ${esc(longDate(x.at))}</span></td><td>${typeof x.score==='number'?x.score.toFixed(2):'Not yet graded'}</td><td>${x.review?`<a href="#" data-review="${i}">Review</a>`:'Not permitted'}</td></tr>`).join('')}</tbody></table>
+  ${g.length?`<div class="feedback">Highest grade: ${Math.max(...g.map(x=>x.score)).toFixed(2)} / ${TOTAL}.00.</div>`:''}`:''}
+  <div class="quizattempt"><button class="btn btn-primary" data-go="attempt">${h.length?'Re-attempt quiz':'Attempt quiz'}</button></div>`;
+}
+function openExam(id){E=id;S=loadS(id);if(!S.history)S.history=[];if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);show();}
+
+/* ---------- attempt ---------- */
+function startAttempt(name){
+  const qs=EXAMS[E].qs;
+  const order=[...shuffle(qs.filter(q=>q.t==='mc')).map(q=>q.id),...shuffle(qs.filter(q=>q.t==='fill')).map(q=>q.id)];
+  const opt={};qs.forEach(q=>{if(q.t==='mc')opt[q.id]=shuffle([0,1,2,3]);});
+  const t=now();
+  S={name,order,opt,ans:{},flag:{},start:t,deadline:t+DURATION*1000,log:[],page:0,id:t.toString(36)+Math.random().toString(36).slice(2,8),view:'q',history:S.history||[],pending:null};
+  save();goFS();show();
+}
+function navBlock(){
+  $('qnb').innerHTML=S.order.map((id,i)=>`<span class="qnbutton${answered(id)?' answersaved':' notyetanswered'}${S.view==='q'&&i===S.page?' thispage':''}${S.flag[id]?' flagged':''}" title="${answered(id)?'Answer saved':'Not yet answered'}"><span class="thispageholder"></span><span class="trafficlight"></span><span class="num">${i+1}</span><span class="flagstate"></span></span>`).join('');
+  $('othernav').innerHTML='<a data-go="summary" role="button" tabindex="0">Finish attempt ...</a>';
+}
+function timer(){return `<div id="quiz-timer-wrapper"><div id="exit-count" class="exit-count" role="status" aria-live="polite" dir="rtl" lang="ar"${S.log.length?'':' hidden'}>محاولات الخروج: <b>${S.log.length}</b></div><div id="quiz-timer" role="timer"><span>Time left</span><span id="quiz-time-left">${fmtT((S.deadline-now())/1000)}</span><button class="btn btn-secondary" id="toggle-timer" type="button">Hide</button></div></div>`;}
+function show(){
+  if(!E)return course();
+  if(!S.order)return view();
+  setUser();$('drawer').hidden=false;if(!document.body.dataset.dinit){document.body.dataset.dinit=1;drawer(window.innerWidth>=992);}
+  navBlock();
+  if(S.view==='sum')return summary();
+  const id=S.order[S.page],q=qById(id),a=S.ans[id],n=S.page+1,done=answered(id);
+  const body=q.t==='mc'
+    ?`<div class="ablock"><div class="prompt">Select one:</div><div class="answer">${S.opt[id].map((oi,k)=>`<div class="r${k%2}"><label><input type="radio" name="q_answer" value="${oi}" ${a===oi?'checked':''}><span class="answernumber">${LET[k]}.</span><span class="ans">${esc(q.o[oi])}</span></label></div>`).join('')}</div>${done?'<div class="clearchoice"><a role="button" tabindex="0" data-go="clear">Clear my choice</a></div>':''}</div>`
+    :`<div class="ablock short"><label for="fa">Answer:</label><input type="text" class="form-control" id="fa" autocomplete="off" spellcheck="false" size="30" value="${done?esc(a):''}"></div>`;
+  app.innerHTML=crumb()+timer()+`<div class="que ${q.t==='mc'?'multichoice':'shortanswer'}">
+  <div class="info"><h3 class="no">Question <span class="qno">${n}</span></h3><div class="state">${done?'Answer saved':'Not yet answered'}</div><div class="grade">Marked out of 1.00</div><button type="button" class="questionflag" data-go="flag">${S.flag[id]?FLAGON+' Remove flag':FLAG+' Flag question'}</button></div>
+  <div class="content"><div class="formulation"><div class="qtext"><p>${esc(q.q)}</p>${q.code?`<pre>${esc(q.code)}</pre>`:''}</div>${body}</div></div></div>
+  <div class="submitbtns">${S.page<S.order.length-1?'<button class="btn btn-primary" data-go="next">Next page</button>':'<button class="btn btn-primary" data-go="summary">Finish attempt ...</button>'}</div>`;
+  tick();
+}
+function summary(){
+  const miss=S.order.filter(id=>!answered(id)).length;
+  app.innerHTML=crumb()+timer()+`<h2 style="font-size:1.40625rem;margin:0 0 1rem">Summary of attempt</h2>
+  <table class="generaltable"><thead><tr><th>Question</th><th>Status</th></tr></thead><tbody>${S.order.map((id,i)=>`<tr><td>${i+1}${S.flag[id]?' '+FLAGON:''}</td><td>${answered(id)?'Answer saved':'Not yet answered'}</td></tr>`).join('')}</tbody></table>
+  <div class="quizattempt"><button class="btn btn-secondary" data-go="back">Return to attempt</button></div>
+  <div style="text-align:center;margin-bottom:1rem">This attempt must be submitted by ${esc(longDate(S.deadline))}.</div>
+  <div class="quizattempt"><button class="btn btn-primary" data-go="ask">Submit all and finish</button></div>`;
+  $('unans').textContent=miss?`Questions without a response: ${miss}`:'';
+  tick();
+}
+function collect(){
+  if(!inAttempt()||S.view!=='q')return;
+  const id=S.order[S.page],q=qById(id);
+  if(q.t==='fill'){const el=$('fa');if(el){const v=norm(el.value);if(v)S.ans[id]=v;else delete S.ans[id];}}
+  save();
+}
+
+/* ---------- submit + review ---------- */
+function submit(auto){
+  if(!inAttempt())return;
+  collect();
+  if(away){addLog(away);away=null;}
+  S.submitting=true;S.end=Math.min(now(),S.deadline);
+  S.pending={exam:E,attemptId:S.id,name:S.name,answers:S.ans,start:S.start,end:S.end,durationSec:Math.round((S.end-S.start)/1000),exits:S.log.length,log:S.log,auto:!!auto};
+  save();exitFS();$('mConfirm').hidden=true;hideDrawer();
+  app.innerHTML=crumb()+`<p id="stat">Submitting your attempt. Please do not close this page.</p>`;
+  send();
+}
+let retryT=null;
+async function send(){
+  clearTimeout(retryT);
+  const p=S&&S.pending;if(!p)return;
+  if(!SCRIPT_URL){finish(null,null);return;}
+  try{
+    const r=await fetch(SCRIPT_URL,{method:'POST',body:JSON.stringify(p)});
+    const j=await r.json();
+    if(!j||!j.ok)throw new Error('server');
+    finish(Number(j.score),j.review||null);
+  }catch(e){
+    const st=$('stat');if(st)st.innerHTML='The connection to the server was lost. Your answers are saved on this device and will be submitted automatically. Please keep this page open. <button class="btn btn-secondary" id="rt">Try again</button>';
+    retryT=setTimeout(send,15000);
+  }
+}
+function finish(score,review){
+  const p=S.pending;
+  const rec={score:score===null?null:score,at:p.end,start:p.start,dur:p.durationSec,exits:p.exits,order:S.order,opt:S.opt,ans:S.ans,review};
+  S={name:S.name,history:(S.history||[]).concat([rec])};save();
+  if(review)showReview(S.history.length-1);else view();
+}
+function showReview(i){
+  const r=S.history[i],qs=EXAMS[E].qs,rv={};(r.review||[]).forEach(x=>rv[x.id]=x);
+  hideDrawer();setUser();window.scrollTo(0,0);
+  const order=r.order||qs.map(q=>q.id);
+  app.innerHTML=crumb()+`<table class="reviewsummary"><tbody>
+  <tr><th>Started on</th><td>${esc(longDate(r.start||r.at))}</td></tr><tr><th>State</th><td>Finished</td></tr><tr><th>Completed on</th><td>${esc(longDate(r.at))}</td></tr>
+  <tr><th>Time taken</th><td>${esc(dur(r.dur||0))}</td></tr><tr><th>Marks</th><td>${r.score.toFixed(2)}/${TOTAL}.00</td></tr><tr><th>Grade</th><td><b>${(r.score/TOTAL*10).toFixed(2)}</b> out of 10.00 (<b>${Math.round(r.score/TOTAL*100)}</b>%)</td></tr></tbody></table>
+  ${order.map((id,n)=>{const q=qs.find(x=>x.id===id),x=rv[id]||{},a=r.ans?r.ans[id]:undefined,has=a!==undefined&&a!=='';
+    const st=x.ok?'correct':has?'incorrect':'notanswered',stTxt=x.ok?'Correct':has?'Incorrect':'Not answered';
+    let body='';
+    if(q.t==='mc'){const ord=(r.opt&&r.opt[id])||[0,1,2,3];body=`<div class="ablock"><div class="prompt">Select one:</div><div class="answer">${ord.map((oi,k)=>{const mine=a===oi,right=x.correct===oi;return `<div class="${right?'r-correct':mine?'r-wrong':''}"><label><input type="radio" disabled ${mine?'checked':''}><span class="answernumber">${LET[k]}.</span><span class="ans">${esc(q.o[oi])}</span>${mine?`<span class="mark">${right?'✓':'✗'}</span>`:''}</label></div>`}).join('')}</div></div>`;}
+    else body=`<div class="your-answer">Answer: ${has?`<code>${esc(a)}</code> <span class="${x.ok?'ok-ic':'no-ic'}">${x.ok?'✓':'✗'}</span>`:'<i>(no answer)</i>'}</div>`;
+    const right=q.t==='mc'?(x.correct!=null?q.o[x.correct]:''):(x.correct||'');
+    return `<div class="que ${st}"><div class="info"><h3 class="no">Question <span class="qno">${n+1}</span></h3><div class="state st-${st}">${stTxt}</div><div class="grade">Mark ${x.ok?'1.00':'0.00'} out of 1.00</div></div>
+    <div class="content"><div class="formulation"><div class="qtext"><p>${esc(q.q)}</p>${q.code?`<pre>${esc(q.code)}</pre>`:''}</div>${body}</div>
+    ${x.ok?'':`<div class="outcome"><p class="rightanswer">The correct answer is: <b>${esc(right)}</b></p></div><div class="ar-explain" dir="rtl" lang="ar"><b>${has?'وين كان الغلط؟':'ما جاوبت على هالسؤال'}</b>${esc(x.ex||'')}</div>`}</div></div>`;}).join('')}
+  <div class="submitbtns"><button class="btn btn-primary" data-go="view">Finish review</button></div>`;
+}
+
+/* ---------- proctoring ---------- */
+let fsOn=false,away=null;
+function goFS(){try{const p=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();if(p&&p.then)p.then(()=>fsOn=true).catch(()=>fsOn=false);}catch(e){fsOn=false}}
+function exitFS(){try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}}
+// one physical exit can fire several signals: events within 1.5 s of the previous one are merged
+function addLog(e){
+  const L=S.log,last=L[L.length-1],lastEnd=last?last.t+(last.d||0)*1000:-1e15;
+  if(last&&e.t-lastEnd<1500){e.r.forEach(r=>{if(!last.r.includes(r))last.r.push(r);});if(e.d!=null)last.d=Math.max(last.d||0,Math.round((e.t+e.d*1000-last.t)/1000));}
+  else L.push(e);
+}
+function goAway(r){if(!inAttempt())return;if(away){if(!away.r.includes(r))away.r.push(r);return;}away={t:now(),q:S.page+1,r:[r],d:null};}
+function back(){if(!away||document.hidden||!inAttempt())return;away.d=Math.round((now()-away.t)/1000);addLog(away);away=null;save();warn();}
+function warn(){const el=$('exit-count');if(el){el.hidden=!S.log.length;el.querySelector('b').textContent=S.log.length;}}
+document.addEventListener('visibilitychange',()=>document.hidden?goAway('tab'):back());
+window.addEventListener('blur',()=>goAway('window'));
+window.addEventListener('focus',back);
+document.addEventListener('fullscreenchange',()=>{if(document.fullscreenElement){fsOn=true;return;}if(fsOn&&inAttempt()){fsOn=false;addLog({t:now(),q:S.page+1,r:['fullscreen'],d:null});save();warn();}});
+window.addEventListener('pagehide',()=>{if(away&&S&&S.log){addLog(away);away=null;save();}});
+window.addEventListener('beforeunload',e=>{if(inAttempt()){e.preventDefault();e.returnValue='';}});
+['copy','cut','paste','contextmenu','dragstart'].forEach(t=>document.addEventListener(t,e=>{if(inAttempt())e.preventDefault();}));
+document.addEventListener('keydown',e=>{if(!inAttempt())return;const k=(e.key||'').toLowerCase();if((e.ctrlKey||e.metaKey)&&['c','v','x','p','s','u'].includes(k))e.preventDefault();if(k==='f12')e.preventDefault();});
+document.addEventListener('pointerdown',()=>{if(inAttempt()&&!document.fullscreenElement)goFS();},true);
+
+/* ---------- timer ---------- */
+let timerHidden=false;
+function tick(){
+  if(!inAttempt())return;
+  const left=(S.deadline-now())/1000,el=$('quiz-time-left'),box=$('quiz-timer');
+  if(el){el.textContent=fmtT(left);el.style.visibility=timerHidden?'hidden':'visible';box.classList.toggle('timeleft-low',left<60);const tb=$('toggle-timer');if(tb)tb.textContent=timerHidden?'Show':'Hide';}
+  if(left<=0)submit(true);
+}
+setInterval(tick,500);
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+  const x=e.target.closest('[data-x]');if(x){$(x.dataset.x).hidden=true;return;}
+  if(e.target.closest('#dtog button')){drawer(true);return;}
+  if(e.target.closest('#dclose')){drawer(false);return;}
+  if(e.target.closest('#toggle-timer')){timerHidden=!timerHidden;tick();return;}
+  if(e.target.id==='rt'){send();return;}
+  const o=e.target.closest('[data-open]');if(o){e.preventDefault();openExam(o.dataset.open);return;}
+  const rv=e.target.closest('[data-review]');if(rv){e.preventDefault();showReview(+rv.dataset.review);return;}
+  const b=e.target.closest('[data-go]');if(!b)return;
+  const g=b.dataset.go;
+  if(g==='course'){e.preventDefault();if(inAttempt())return;history.replaceState(null,'',location.pathname);course();}
+  else if(g==='view'){e.preventDefault();if(!inAttempt())view();}
+  else if(g==='attempt'){$('mStart').hidden=false;$('er').textContent='';$('nm').value=S.name||'';$('nm').focus();}
+  else if(g==='next'){collect();S.page++;save();show();window.scrollTo(0,0);}
+  else if(g==='flag'){collect();const id=S.order[S.page];S.flag[id]=!S.flag[id];save();show();}
+  else if(g==='clear'){delete S.ans[S.order[S.page]];save();show();}
+  else if(g==='summary'){collect();S.view='sum';save();show();window.scrollTo(0,0);}
+  else if(g==='back'){S.view='q';save();show();}
+  else if(g==='ask'){$('mConfirm').hidden=false;}
+  else if(g==='submit'){submit(false);}
+});
+$('startf').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=norm($('nm').value),parts=v.split(' ');
+  if(parts.length<3||parts.some(w=>w.length<2)){$('er').textContent='Please enter your full name: first name, father\'s name and family name.';return;}
+  $('mStart').hidden=true;startAttempt(v);
+});
+$('nm').addEventListener('input',()=>{$('er').textContent='';});
+app.addEventListener('change',e=>{if(e.target.name==='q_answer'&&inAttempt()){S.ans[S.order[S.page]]=+e.target.value;save();show();}});
+app.addEventListener('keydown',e=>{if(e.target.id==='fa'&&e.key==='Enter'){e.preventDefault();collect();navBlock();}});
+app.addEventListener('focusout',e=>{if(e.target.id==='fa'){collect();navBlock();const st=document.querySelector('.que .state');if(st)st.textContent=answered(S.order[S.page])?'Answer saved':'Not yet answered';}});
+
+/* ---------- start ---------- */
+function boot(){
+  // an attempt in progress or waiting to be sent always comes first
+  for(const id of PAGE.exams){const s=loadS(id);
+    if(s.pending){E=id;S=s;S.submitting=true;app.innerHTML=crumb()+`<p id="stat">Submitting your attempt. Please do not close this page.</p>`;send();return;}
+    if(s.order){E=id;S=s;addLog({t:now(),q:S.page+1,r:['reload'],d:null});save();if(now()>=S.deadline)submit(true);else{show();warn();}return;}}
+  const h=location.hash.slice(1);
+  if(PAGE.mode==='single')return openExam(PAGE.exams[0]);
+  if(PAGE.exams.includes(h))return openExam(h);
+  course();
+}
+window.addEventListener('hashchange',()=>{if(inAttempt())return;const h=location.hash.slice(1);if(PAGE.exams.includes(h))openExam(h);else if(PAGE.mode==='course')course();});
+boot();
+}
+</script>
+</body>
+</html>

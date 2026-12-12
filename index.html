@@ -1,11 +1,14 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en" dir="ltr" translate="no" class="notranslate">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<meta http-equiv="Content-Language" content="en">
 <title>Programming 1 (Lab): Final Exam</title>
 <meta name="robots" content="noindex, nofollow">
 <style>
+
 :root{--primary:#0f6cbf;--primary-d:#0c589c;--body:#1d2125;--muted:#6a737b;--border:#dee2e6;--light:#f8f9fa;--sec:#ced4da;--danger:#ca3120;--assess:#f90086}
 *{box-sizing:border-box}
 html{font-size:100%}
@@ -131,6 +134,30 @@ body.drawer-open .drawer-toggler{display:none}
 @media (max-width:575.98px){.brand{font-size:1.3rem}}
 @media (max-width:575.98px){.que{flex-direction:column}.que .info{flex:none;width:100%;display:flex;flex-wrap:wrap;gap:.25rem 1rem;align-items:baseline}.que h3.no .qno{display:inline}.page-header h1.course{font-size:1.5rem}}
 @media print{body{display:none}}
+
+/* course page + review */
+.activity-list{list-style:none;margin:0;padding:0}
+.activity-item{display:flex;align-items:center;gap:.75rem;border:1px solid var(--border);border-radius:.5rem;padding:.85rem 1rem;margin-bottom:.75rem;background:#fff}
+.activity-item .activityiconcontainer{width:40px;height:40px}
+.activity-item .activityiconcontainer svg{width:22px;height:22px}
+.activity-item .an{font-size:1.05rem;font-weight:700}
+.activity-item .ameta{font-size:.8203125rem;color:var(--muted)}
+.activity-item .go{margin-left:auto}
+.course-section h3{font-size:1.40625rem;margin:0 0 1rem}
+.reviewsummary{width:100%;border-collapse:collapse;margin-bottom:1.5rem}
+.reviewsummary th,.reviewsummary td{border:1px solid var(--border);padding:.5rem .75rem;text-align:left;font-size:.9375rem}
+.reviewsummary th{background:var(--light);width:30%;font-weight:700}
+.que.correct .info{border-color:#357a32}.que.incorrect .info,.que.notanswered .info{border-color:#ca3120}
+.que .state.st-correct{color:#357a32;font-weight:700}.que .state.st-incorrect,.que .state.st-notanswered{color:#ca3120;font-weight:700}
+.answer .r-correct{background:#e6f2e5}.answer .r-wrong{background:#f8e1de}
+.answer .mark{margin-left:.5rem;font-weight:700}.answer .r-correct .mark{color:#357a32}.answer .r-wrong .mark{color:#ca3120}
+.outcome{background:#fcefdc;border:1px solid #f3cd8f;color:#1d2125;border-radius:.5rem;padding:.75rem 1rem;margin-top:.5rem}
+.outcome .rightanswer{margin:0}
+.ar-explain{background:#fff;border:1px solid #cad0d7;border-right:4px solid #ca3120;border-radius:.5rem;padding:.75rem 1rem;margin-top:.5rem;font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:1rem;line-height:1.8}
+.ar-explain b{display:block;color:#ca3120;margin-bottom:.15rem}
+.your-answer{margin-top:.25rem;font-size:.9375rem}
+.your-answer code{background:#fff;border:1px solid #b8dce2;border-radius:.25rem;padding:0 .35rem}
+.ok-ic{color:#357a32}.no-ic{color:#ca3120}
 </style>
 </head>
 <body>
@@ -140,11 +167,9 @@ body.drawer-open .drawer-toggler{display:none}
 <div class="drawer-toggler" id="dtog" hidden><button class="btn" aria-label="Open block drawer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg></button></div>
 <aside class="drawer" id="drawer" aria-label="Quiz navigation" hidden>
   <div class="drawerheader"><button class="btn" id="dclose" aria-label="Close block drawer" style="background:none;padding:.25rem .5rem;font-size:1.2rem;line-height:1">&times;</button></div>
-  <section class="block"><h5>Quiz navigation</h5><div class="qn_buttons" id="qnb"></div><div class="othernav"><a data-go="summary" role="button" tabindex="0">Finish attempt ...</a></div></section>
+  <section class="block"><h5>Quiz navigation</h5><div class="qn_buttons" id="qnb"></div><div class="othernav" id="othernav"></div></section>
 </aside>
-<div id="page"><div class="page-inner">
-  <div id="app"></div>
-</div>
+<div id="page"><div class="page-inner"><div id="app"></div></div>
 <footer id="page-footer"><div id="loggedin">You are not logged in.</div><div style="margin-top:.35rem">Prepared by Eng.Ali Sammour</div></footer>
 </div>
 
@@ -160,79 +185,9 @@ body.drawer-open .drawer-toggler{display:none}
 <script>
 {
 const SCRIPT_URL='https://script.google.com/macros/s/AKfycbzQazM-sIMN7NE5KYHFPC0omPMsC0M5hie46YFkduG02rW6cKKTyeLbbrYbglUCQRjVCw/exec';
-const DURATION=45*60;
-const KEY='p1-exam-v1';
-const TOTAL=19;
-const QUIZ='Final Exam';
-const GRADE_CODE=s=>`int score = ${s};\nchar grade;\nif (score >= 90) {\n    grade = 'A';\n} else if (score >= 80) {\n    grade = 'B';\n} else if (score >= 70) {\n    grade = 'C';\n} else if (score >= 60) {\n    grade = 'D';\n} else {\n    grade = 'F';\n}\nSystem.out.println(grade);`;
-const P='System.out.println';
-const OUT='What is printed? Type the exact output.';
-const V={
-A:[
- {id:'A1',t:'mc',q:'What does the following line print?',code:P+'("10 + 5");',o:['15','10 + 5','"10 + 5"','Compilation error']},
- {id:'A2',t:'mc',q:'Which of the following is a single-line comment in Java?',o:['/* note */','/** note */','// note','<!-- note -->']},
- {id:'A3',t:'mc',q:'Which data type is the best choice to store the value 3.75?',o:['int','char','boolean','double']},
- {id:'A4',t:'mc',q:'What are the values of y and x after this code runs?',code:'int x = 5;\nint y = x++ + 2;',o:['y = 8, x = 6','y = 7, x = 6','y = 7, x = 5','y = 8, x = 5']},
- {id:'A5',t:'mc',q:'What is printed?',code:'System.out.printf("%f", 2.5);',o:['2.5','2.50','2.500000','Runtime error']},
- {id:'A6',t:'mc',q:'What is printed?',code:'System.out.printf("%s is %d", "Ali", 19);',o:['Ali is 19','19 is Ali','%s is %d','Runtime error']},
- {id:'A7',t:'mc',q:'What is the value of s.charAt(4)?',code:'String s = "Hello Java";',o:["'l'","' ' (a space)","'J'","'o'"]},
- {id:'A8',t:'mc',q:'What is printed?',code:P+'("Java".substring(1, 3));',o:['ava','av','Ja','jav']},
- {id:'A9',t:'mc',q:'The user types Sara Ali and presses Enter. What is stored in n?',code:'Scanner input = new Scanner(System.in);\nString n = input.next();',o:['"Sara Ali"','"Ali"','"Sara"','"" (an empty String)']},
- {id:'A10',t:'mc',q:'Which Scanner method reads a decimal number such as 3.75?',o:['nextInt()','nextDouble()','next()','nextLine()']},
- {id:'A11',t:'mc',q:'What is printed?',code:P+'(7 / 2);',o:['3.5','4','3','3.0']},
- {id:'A12',t:'mc',q:'What is printed?',code:P+'(Math.ceil(4.1));',o:['4.0','5','5.0','4']},
- {id:'A13',t:'mc',q:'Given int x = 7, y = 3; what is the value of this expression?',code:'x == 7 && y > 5',o:['true','false','7','Compilation error']},
- {id:'A14',t:'mc',q:'What is printed?',code:GRADE_CODE(76),o:['A','B','C','D']},
- {id:'A15',t:'fill',q:OUT,code:'int a = 10;\na += 5;\na *= 2;\n'+P+'(a);'},
- {id:'A16',t:'fill',q:OUT,code:P+'("Hello Java".length());'},
- {id:'A17',t:'fill',q:OUT,code:P+'((int) 9.99);'},
- {id:'A18',t:'fill',q:OUT,code:'int n = 7;\nif (n % 2 == 0) {\n    '+P+'("even");\n} else {\n    '+P+'("odd");\n}'},
- {id:'A19',t:'fill',q:'Complete the blank so the condition checks whether x is equal to 5.',code:'if (x ____ 5) {\n    '+P+'("five");\n}'}
-],
-B:[
- {id:'B1',t:'mc',q:'Where does the execution of a Java program start?',o:['At the class name','At the package line','At the main method','At the first comment']},
- {id:'B2',t:'mc',q:'What is printed?',code:P+'("Ali\\tSara");',o:['Ali\\tSara','Ali and Sara on two separate lines','Ali and Sara separated by a tab','AliSara']},
- {id:'B3',t:'mc',q:'Which data type stores only true or false?',o:['boolean','String','int','char']},
- {id:'B4',t:'mc',q:'What are the values of y and x after this code runs?',code:'int x = 10;\nint y = --x;',o:['y = 10, x = 9','y = 9, x = 9','y = 9, x = 10','y = 10, x = 10']},
- {id:'B5',t:'mc',q:'What happens when this line runs?',code:'System.out.printf("Age: %d", "19");',o:['It prints Age: 19','It prints Age: "19"','It prints Age: 0','The program stops with an IllegalFormatConversionException']},
- {id:'B6',t:'mc',q:'What is printed?',code:'System.out.printf("Hi");\nSystem.out.printf("Bye");',o:['Hi Bye','Hi and Bye on two separate lines','HiBye','Compilation error']},
- {id:'B7',t:'mc',q:'What is printed?',code:'String s = "Hello Java";\n'+P+"(s.indexOf('a'));",o:['9','7','6','-1']},
- {id:'B8',t:'mc',q:'What is printed?',code:'String s = "java";\ns.toUpperCase();\n'+P+'(s);',o:['JAVA','Java','java','Compilation error']},
- {id:'B9',t:'mc',q:'The user types 19 and presses Enter. What is stored in name?',code:'int age = input.nextInt();\nString name = input.nextLine();',o:['"19"','An empty String ""','The next word the user types','null']},
- {id:'B10',t:'mc',q:'Which line must appear at the top of the file to use Scanner?',o:['import java.util.Scanner;','import java.Scanner;','Scanner input;','new Scanner(System.in);']},
- {id:'B11',t:'mc',q:'What is printed?',code:'double avg = (85 + 90) / 2;\n'+P+'(avg);',o:['87.5','87','87.0','Compilation error']},
- {id:'B12',t:'mc',q:'We want the average of a and b. Which line contains a logic error (it runs, but the answer is wrong)?',o:['int x = "5";','double avg = a + b / 2;','int y = 5 / 0;','System.out.println(x)']},
- {id:'B13',t:'mc',q:'What happens with this code?',code:'int x = 3;\nif (x = 5) {\n    '+P+'("five");\n}',o:['Compilation error: int cannot be converted to boolean','It prints five','It prints nothing','x becomes 5 and five is printed']},
- {id:'B14',t:'mc',q:'Which condition is true only when age is between 18 and 60 (inclusive)?',o:['18 <= age <= 60','age >= 18 || age <= 60','age >= 18 && age <= 60','age > 18 && age < 60']},
- {id:'B15',t:'fill',q:OUT,code:'int num1 = 4, num2 = 8;\nnum2 += num1++;\n'+P+'(num1 + num2);'},
- {id:'B16',t:'fill',q:OUT,code:P+'("Java".substring(1));'},
- {id:'B17',t:'fill',q:OUT,code:P+'(Math.round(4.5));'},
- {id:'B18',t:'fill',q:OUT,code:'int time = 14;\nif (time < 10) {\n    '+P+'("Good morning.");\n} else if (time < 20) {\n    '+P+'("Good day.");\n} else {\n    '+P+'("Good evening.");\n}'},
- {id:'B19',t:'fill',q:OUT,code:P+'(!(3 > 5));'}
-],
-C:[
- {id:'C1',t:'mc',q:'Which one contains the compiler that turns Java code into a runnable program?',o:['NetBeans','Microsoft Word','JDK','Windows']},
- {id:'C2',t:'mc',q:'What is printed?',code:P+'("C:\\\\Java");',o:['C:\\\\Java','C:\\Java','C:Java','Compilation error']},
- {id:'C3',t:'mc',q:'Which variable name is valid in Java?',o:['2ndNumber','my age','int','totalPrice']},
- {id:'C4',t:'mc',q:'What are the values of b and a after this code runs?',code:'int a = 2;\nint b = a++ * 3;',o:['b = 9, a = 3','b = 6, a = 2','b = 6, a = 3','b = 9, a = 2']},
- {id:'C5',t:'mc',q:'Which format specifier prints a whole number such as 25?',o:['%f','%d','%t','%n']},
- {id:'C6',t:'mc',q:'What is printed?',code:'System.out.printf("%s %s", "World", "Hello");',o:['Hello World','World Hello','%s %s','Runtime error']},
- {id:'C7',t:'mc',q:'What are the values of a == b and a.equals(b)?',code:'String a = "java";\nString b = new String("java");',o:['true and true','false and false','true and false','false and true']},
- {id:'C8',t:'mc',q:'What is printed?',code:P+'("Hello Java".replace("Java", "World"));',o:['Hello Java','Hello World','World Java','Hello JavaWorld']},
- {id:'C9',t:'mc',q:'Which argument makes the Scanner read from the keyboard?',code:'Scanner input = new Scanner(____);',o:['System.out','System.in','Keyboard','input']},
- {id:'C10',t:'mc',q:'The user types 4 5 and presses Enter. What is printed?',code:'int a = input.nextInt();\nint b = input.nextInt();\n'+P+'(a + b);',o:['45','9','4 5','Runtime error']},
- {id:'C11',t:'mc',q:'What is printed?',code:P+"((int) 'A');",o:['A','65','97','Compilation error']},
- {id:'C12',t:'mc',q:'What happens when this line runs?',code:'int n = Integer.parseInt("abc");',o:['n becomes 0','n becomes -1','The program stops with a NumberFormatException','Compilation error']},
- {id:'C13',t:'mc',q:'What is printed? (Look carefully: there are no braces.)',code:'int x = 3;\nif (x > 5)\n    '+P+'("Big");\n    '+P+'("Done");',o:['Big and Done','Done','Nothing','Compilation error']},
- {id:'C14',t:'mc',q:'What is printed when x = 15?',code:'if (x > 10) {\n    '+P+'("Above ten,");\n    if (x > 20) {\n        '+P+'("and also above 20!");\n    }\n} else {\n    '+P+'("Not above 10.");\n}',o:['Above ten, and also above 20! (two lines)','Above ten,','Not above 10.','Nothing']},
- {id:'C15',t:'fill',q:OUT,code:'int count = 0;\ncount++;\ncount += 5;\ncount--;\ncount *= 2;\n'+P+'(count);'},
- {id:'C16',t:'fill',q:OUT,code:P+'("Sara".charAt(3));'},
- {id:'C17',t:'fill',q:OUT,code:P+'(Math.pow(2, 3));'},
- {id:'C18',t:'fill',q:OUT,code:GRADE_CODE(85)},
- {id:'C19',t:'fill',q:OUT,code:P+'("JAVA".equalsIgnoreCase("java"));'}
-]};
-
-
+const DURATION=45*60,TOTAL=19;
+const EXAMS={"easy": {"title": "Final Exam (Easy)", "qs": [{"id": "easy-1", "t": "mc", "q": "What is printed?", "code": "int x = 17;\nif (x % 2 == 0)\n    System.out.println(\"Even\");\nelse if (x % 3 == 2)\n    System.out.println(\"Three\");\nelse\n    System.out.println(\"Other\");", "o": ["Even", "Three", "Other", "Nothing is printed"]}, {"id": "easy-2", "t": "mc", "q": "What is the SMALLEST positive whole number n that makes this code print Yes?", "code": "if (n % 4 == 3)\n    System.out.println(\"Yes\");", "o": ["7", "4", "3", "11"]}, {"id": "easy-3", "t": "mc", "q": "The program printed 12. Which number did the user type?", "code": "Scanner input = new Scanner(System.in);\nint k = input.nextInt();\nSystem.out.println(k * 2 + 4);", "o": ["6", "8", "4", "16"]}, {"id": "easy-4", "t": "mc", "q": "How many numbers n from 1 to 10 (both included) make this code print true?", "code": "System.out.println(n % 3 == 0);", "o": ["2", "3", "4", "10"]}, {"id": "easy-5", "t": "mc", "q": "x is a whole number from 1 to 20. What is the LARGEST x that makes this code print Low?", "code": "if (x < 15)\n    System.out.println(\"Low\");\nelse\n    System.out.println(\"High\");", "o": ["15", "20", "14", "13"]}, {"id": "easy-6", "t": "mc", "q": "What is printed?", "code": "String s = \"Hello Java\";\nSystem.out.println(s.length() + s.indexOf('J'));", "o": ["16", "15", "17", "10"]}, {"id": "easy-7", "t": "mc", "q": "What is the value of y?", "code": "int x = 9;\nint y = x++ + 1;", "o": ["9", "10", "11", "12"]}, {"id": "easy-8", "t": "mc", "q": "What is printed?", "code": "System.out.printf(\"%d-%d\", 7 / 2, 7 % 2);", "o": ["3-1", "3.5-1", "4-1", "1-3"]}, {"id": "easy-9", "t": "mc", "q": "What is the SMALLEST positive whole number n that makes this code print Big?", "code": "if (n * 3 > 20)\n    System.out.println(\"Big\");", "o": ["6", "8", "7", "21"]}, {"id": "easy-10", "t": "mc", "q": "The user typed one word and the program printed SARA. Which word did the user type?", "code": "Scanner input = new Scanner(System.in);\nString w = input.next();\nSystem.out.println(w.toUpperCase().substring(0, 4));", "o": ["asar", "sarah", "sar", "ara"]}, {"id": "easy-11", "t": "mc", "q": "What is printed?", "code": "double d = Math.round(4.6) + Math.floor(2.9);\nSystem.out.println(d);", "o": ["7.0", "7", "8.0", "6.0"]}, {"id": "easy-12", "t": "mc", "q": "How many years y from 2000 to 2010 (both included) make this code print true?", "code": "System.out.println(y % 4 == 0);", "o": ["2", "3", "4", "11"]}, {"id": "easy-13", "t": "mc", "q": "What is printed when score is 79?", "code": "if (score >= 90) System.out.println(\"A\");\nelse if (score >= 80) System.out.println(\"B\");\nelse if (score >= 70) System.out.println(\"C\");\nelse System.out.println(\"F\");", "o": ["B", "C", "D", "F"]}, {"id": "easy-14", "t": "mc", "q": "What is the SMALLEST positive whole number score that makes this code print Pass?", "code": "if (score >= 50 && score % 5 == 0)\n    System.out.println(\"Pass\");", "o": ["45", "55", "50", "10"]}, {"id": "easy-15", "t": "fill", "q": "The program printed 15. Which number did the user type? (type the number only)", "code": "Scanner input = new Scanner(System.in);\nint k = input.nextInt();\nSystem.out.println(k * 3);"}, {"id": "easy-16", "t": "fill", "q": "How many numbers n from 1 to 20 (both included) make this code print Fizz? (type the number only)", "code": "if (n % 5 == 0)\n    System.out.println(\"Fizz\");"}, {"id": "easy-17", "t": "fill", "q": "What is the LARGEST whole number n smaller than 30 that makes this code print Yes? (type the number only)", "code": "if (n % 7 == 0)\n    System.out.println(\"Yes\");"}, {"id": "easy-18", "t": "fill", "q": "What is printed? (type the exact output)", "code": "int a = 5, b = 3;\nif (a > b && b > 2)\n    System.out.println(a - b);\nelse\n    System.out.println(a + b);"}, {"id": "easy-19", "t": "fill", "q": "What is the SMALLEST whole number n that is 10 or more and makes this code print Yes? (type the number only)", "code": "if (n % 3 == 0 && n % 2 == 0)\n    System.out.println(\"Yes\");"}]}, "medium": {"title": "Final Exam (Medium)", "qs": [{"id": "medium-1", "t": "mc", "q": "What is the SMALLEST positive whole number n that makes this code print A?", "code": "if (n % 4 == 1) {\n    if (n % 3 == 2)\n        System.out.println(\"A\");\n    else\n        System.out.println(\"B\");\n} else\n    System.out.println(\"C\");", "o": ["9", "5", "13", "17"]}, {"id": "medium-2", "t": "mc", "q": "How many years y from 1990 to 2010 (both included) make this code print true?", "code": "boolean leap = (y % 4 == 0 && y % 100 != 0) || y % 400 == 0;\nSystem.out.println(leap);", "o": ["4", "6", "5", "21"]}, {"id": "medium-3", "t": "mc", "q": "price is a whole number. What is the LARGEST price for which the customer pays less than 100?", "code": "double pay;\nif (price >= 120)\n    pay = price * 0.75;\nelse if (price >= 100)\n    pay = price * 0.9;\nelse\n    pay = price;", "o": ["111", "133", "99", "119"]}, {"id": "medium-4", "t": "mc", "q": "The program printed 7. Which number did the user type?", "code": "Scanner input = new Scanner(System.in);\nint k = input.nextInt();\nSystem.out.println(k * 3 % 10 + k / 4);", "o": ["9", "15", "27", "19"]}, {"id": "medium-5", "t": "mc", "q": "What is printed?", "code": "int x = 8;\nx += x++ % 3;\nSystem.out.println(x);", "o": ["9", "11", "10", "12"]}, {"id": "medium-6", "t": "mc", "q": "How many numbers n from 1 to 50 (both included) make this code print true?", "code": "System.out.println(n % 6 == 0 || n % 10 == 0);", "o": ["13", "12", "11", "8"]}, {"id": "medium-7", "t": "mc", "q": "The program printed 4. Which word did the user type?", "code": "Scanner input = new Scanner(System.in);\nString s = input.nextLine();\nSystem.out.println(s.indexOf('a') + s.length() / 2);", "o": ["Java", "banana", "data", "car"]}, {"id": "medium-8", "t": "mc", "q": "What is the SMALLEST positive whole number n that makes this code print true?", "code": "System.out.println(n / 4 == n % 4 + 2);", "o": ["4", "8", "6", "12"]}, {"id": "medium-9", "t": "mc", "q": "x is a whole number smaller than 100. What is the LARGEST x that makes this code print Both?", "code": "if (x % 7 == 0 && x % 2 == 1)\n    System.out.println(\"Both\");", "o": ["98", "91", "77", "63"]}, {"id": "medium-10", "t": "mc", "q": "What is printed?", "code": "System.out.printf(\"%d %s\", 17 / 5 * 5, 17 % 5 + \"!\");", "o": ["15 2!", "17 2!", "15 3!", "3.4 2!"]}, {"id": "medium-11", "t": "mc", "q": "What is printed?", "code": "String s = \"Programming\";\nSystem.out.println(s.lastIndexOf('m') - s.indexOf('g'));", "o": ["3", "4", "5", "7"]}, {"id": "medium-12", "t": "mc", "q": "Which number did the user type if the program printed Teen?", "code": "Scanner input = new Scanner(System.in);\nint age = input.nextInt();\nif (age < 13) System.out.println(\"Child\");\nelse if (age < 20) System.out.println(\"Teen\");\nelse System.out.println(\"Adult\");", "o": ["12", "20", "13", "21"]}, {"id": "medium-13", "t": "mc", "q": "What is the value of v?", "code": "double v = (double) 7 / 2 + 7 / 2;", "o": ["7.0", "6.5", "6.0", "7"]}, {"id": "medium-14", "t": "mc", "q": "What is the SMALLEST positive whole number n for which Math.sqrt(n) is a whole number greater than 5?", "code": "double r = Math.sqrt(n);", "o": ["25", "36", "30", "49"]}, {"id": "medium-15", "t": "fill", "q": "How many years y from 2000 to 2100 (both included) make this code print true? (type the number only)", "code": "boolean leap = (y % 4 == 0 && y % 100 != 0) || y % 400 == 0;\nSystem.out.println(leap);"}, {"id": "medium-16", "t": "fill", "q": "price is a whole number. What is the LARGEST price for which the customer pays less than 200? (type the number only)", "code": "double pay;\nif (price >= 250)\n    pay = price * 0.6;\nelse if (price >= 200)\n    pay = price * 0.8;\nelse\n    pay = price;"}, {"id": "medium-17", "t": "fill", "q": "The program printed 11. What is the SMALLEST positive number the user could have typed? (type the number only)", "code": "Scanner input = new Scanner(System.in);\nint k = input.nextInt();\nSystem.out.println(k % 7 + k / 7 * 2);"}, {"id": "medium-18", "t": "fill", "q": "What is the SMALLEST whole number n greater than 10 that makes this code print B? (type the number only)", "code": "if (n % 2 == 0) System.out.println(\"A\");\nelse if (n % 3 == 0) System.out.println(\"B\");\nelse System.out.println(\"C\");"}, {"id": "medium-19", "t": "fill", "q": "What is printed? (type the exact output)", "code": "String w = \"banana\";\nSystem.out.println(w.indexOf(\"an\") + w.lastIndexOf(\"an\"));"}]}, "hard": {"title": "Final Exam (Hard)", "qs": [{"id": "hard-1", "t": "mc", "q": "What is the SMALLEST positive whole number n that makes this code print A?", "code": "if (n % 3 == 1) {\n    if (n % 5 == 2)\n        System.out.println(\"A\");\n    else\n        System.out.println(\"B\");\n} else\n    System.out.println(\"C\");", "o": ["7", "2", "22", "17"]}, {"id": "hard-2", "t": "mc", "q": "How many years y from 1980 to 2020 (both included) make this code print true?", "code": "boolean leap = (y % 4 == 0 && y % 100 != 0) || y % 400 == 0;\nSystem.out.println(leap);", "o": ["10", "11", "9", "12"]}, {"id": "hard-3", "t": "mc", "q": "price is a whole number. What is the LARGEST price for which the customer pays less than 150?", "code": "double pay;\nif (price >= 180)\n    pay = price * 0.7;\nelse if (price >= 150)\n    pay = price * 0.85;\nelse\n    pay = price;", "o": ["176", "214", "149", "213"]}, {"id": "hard-4", "t": "mc", "q": "The program printed 8. Which number did the user type?", "code": "Scanner input = new Scanner(System.in);\nint k = input.nextInt();\nSystem.out.println(k * 4 % 9 + k / 3);", "o": ["2", "5", "8", "11"]}, {"id": "hard-5", "t": "mc", "q": "What is the SMALLEST positive whole number n that makes this code print true?", "code": "System.out.println(n % 4 == 3 && n % 5 == 4 && n % 6 == 5);", "o": ["119", "59", "29", "60"]}, {"id": "hard-6", "t": "mc", "q": "How many numbers n from 1 to 100 (both included) make this code print true?", "code": "System.out.println((n % 3 == 0 || n % 5 == 0) && !(n % 15 == 0));", "o": ["47", "41", "35", "53"]}, {"id": "hard-7", "t": "mc", "q": "The user typed two numbers a and b, and the program printed 17. Which input was it?", "code": "Scanner input = new Scanner(System.in);\nint a = input.nextInt();\nint b = input.nextInt();\nSystem.out.println(a * 2 + b % 4);", "o": ["6 3", "7 4", "8 5", "5 9"]}, {"id": "hard-8", "t": "mc", "q": "The program printed 9. Which word did the user type?", "code": "Scanner input = new Scanner(System.in);\nString s = input.next();\nSystem.out.println(s.length() * 2 + s.indexOf('x'));", "o": ["taxi", "exam", "next", "mix"]}, {"id": "hard-9", "t": "mc", "q": "n is a whole number smaller than 90. What is the LARGEST n that makes this code print C?", "code": "if (n % 4 == 0) System.out.println(\"A\");\nelse if (n % 6 == 0) System.out.println(\"B\");\nelse if (n % 9 == 0) System.out.println(\"C\");\nelse System.out.println(\"D\");", "o": ["99", "81", "63", "87"]}, {"id": "hard-10", "t": "mc", "q": "What is the SMALLEST whole number n greater than 50 that makes this code print true?", "code": "int r = (int) Math.sqrt(n);\nSystem.out.println(r * r == n && n % 3 == 1);", "o": ["49", "64", "100", "55"]}, {"id": "hard-11", "t": "mc", "q": "What is printed?", "code": "int x = 10;\nif (x++ > 10 || x++ > 10)\n    x += 5;\nSystem.out.println(x);", "o": ["16", "17", "15", "12"]}, {"id": "hard-12", "t": "mc", "q": "How many numbers n from 100 to 199 (both included) make this code print true?", "code": "System.out.println(n / 100 + n / 10 % 10 + n % 10 == 10);", "o": ["9", "10", "11", "8"]}, {"id": "hard-13", "t": "mc", "q": "What is the SMALLEST positive whole number n that makes this code print true?", "code": "System.out.println(n / 3 + n % 3 == 7);", "o": ["19", "21", "17", "14"]}, {"id": "hard-14", "t": "mc", "q": "price is a whole number. What is the LARGEST price for which pay is at most 200?", "code": "int pay;\nif (price > 100)\n    pay = price - price / 10;\nelse\n    pay = price;", "o": ["222", "223", "220", "200"]}, {"id": "hard-15", "t": "fill", "q": "How many years y from 1900 to 2000 (both included) make this code print true? (type the number only)", "code": "boolean leap = (y % 4 == 0 && y % 100 != 0) || y % 400 == 0;\nSystem.out.println(leap);"}, {"id": "hard-16", "t": "fill", "q": "What is the SMALLEST positive whole number n that makes this code print true? (type the number only)", "code": "System.out.println(n % 2 == 1 && n % 3 == 2 && n % 5 == 4 && n % 7 == 0);"}, {"id": "hard-17", "t": "fill", "q": "The program printed 20. What is the SMALLEST positive number the user could have typed? (type the number only)", "code": "Scanner input = new Scanner(System.in);\nint k = input.nextInt();\nSystem.out.println(k * 7 % 10 * 2 + k / 10);"}, {"id": "hard-18", "t": "fill", "q": "price is a whole number. What is the LARGEST price for which the customer pays less than 300? (type the number only)", "code": "double pay;\nif (price >= 400)\n    pay = price * 0.7;\nelse if (price >= 300)\n    pay = price * 0.9;\nelse\n    pay = price;"}, {"id": "hard-19", "t": "fill", "q": "How many numbers n from 1 to 60 (both included) make this code print A? (type the number only)", "code": "if (n % 4 == 1) {\n    if (n % 3 == 0)\n        System.out.println(\"A\");\n    else\n        System.out.println(\"B\");\n} else\n    System.out.println(\"C\");"}]}};
+const PAGE={"mode": "course", "exams": ["easy", "medium", "hard"]};
 const $=id=>document.getElementById(id),app=$('app');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
@@ -240,70 +195,78 @@ const norm=s=>String(s).trim().replace(/\s+/g,' ');
 const now=()=>Date.now();
 const fmtT=s=>{s=Math.max(0,Math.ceil(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h+':'+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0');};
 const longDate=t=>new Date(t).toLocaleString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+', '+new Date(t).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+const dur=s=>{s=Math.round(s);const m=Math.floor(s/60),x=s%60;return (m?m+' mins ':'')+x+' secs';};
 const LET='abcd';
-let S=null;
-const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}};
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const hist=()=>(S&&S.history)||[];
 const ICON='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>';
 const FLAG='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>';
 const FLAGON='<svg width="14" height="14" viewBox="0 0 24 24" fill="#ca3120" stroke="#ca3120" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>';
-function initials(n){return n.split(' ').filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();}
-function setUser(){
-  const n=S&&S.name;
-  $('loggedin').innerHTML=n?'You are logged in as '+esc(n):'You are not logged in.';
-}
-function drawer(on){document.body.classList.toggle('drawer-open',on);$('drawer').hidden=false;$('dtog').hidden=!(S&&S.order);}
-const crumb=`<div class="breadcrumb"><a>Programming 1 (Lab)</a> / <a>${QUIZ}</a></div>`;
-const actHeader=`<div class="activity-header"><div class="activityiconcontainer">${ICON}</div><div><div class="lbl">Quiz</div><h2>${QUIZ}</h2></div></div>`;
 
-/* view.php */
+/* ---------- state: one record per exam ---------- */
+let E=null,S=null;            // current exam id, its state
+const skey=e=>'p1-exam-'+e;
+const loadS=e=>{try{return JSON.parse(localStorage.getItem(skey(e))||'null')||{history:[]}}catch(x){return {history:[]}}};
+const save=()=>{if(!E)return;try{localStorage.setItem(skey(E),JSON.stringify(S))}catch(x){}};
+const inAttempt=()=>S&&S.order&&!S.submitting;
+const qById=id=>EXAMS[E].qs.find(q=>q.id===id);
+const answered=id=>S.ans&&S.ans[id]!==undefined&&S.ans[id]!=='';
+function setUser(){const n=S&&S.name;$('loggedin').innerHTML=n?'You are logged in as '+esc(n):'You are not logged in.';}
+function drawer(on){document.body.classList.toggle('drawer-open',on);$('drawer').hidden=false;$('dtog').hidden=on;}
+function hideDrawer(){document.body.classList.remove('drawer-open');$('drawer').hidden=true;$('dtog').hidden=true;}
+const crumb=()=>`<div class="breadcrumb">${PAGE.mode==='course'?'<a href="#" data-go="course">Programming 1 (Lab)</a>':'<a>Programming 1 (Lab)</a>'}${E?' / <a href="#'+E+'" data-go="view">'+esc(EXAMS[E].title)+'</a>':''}</div>`;
+const actHeader=()=>`<div class="activity-header"><div class="activityiconcontainer">${ICON}</div><div><div class="lbl">Quiz</div><h2>${esc(EXAMS[E].title)}</h2></div></div>`;
+
+/* ---------- course page ---------- */
+function course(){
+  E=null;S=null;hideDrawer();setUser();
+  app.innerHTML=`<div class="breadcrumb"><a>Programming 1 (Lab)</a></div><div class="course-section"><h3>Final Exam</h3><ul class="activity-list">${PAGE.exams.map(id=>{const h=loadS(id).history||[];const g=h.filter(x=>typeof x.score==='number');return `<li class="activity-item"><div class="activityiconcontainer">${ICON}</div><div><div class="ameta">Quiz</div><a class="an" href="#${id}" data-open="${id}">${esc(EXAMS[id].title)}</a><div class="ameta">19 questions · Time limit: 45 mins${g.length?' · Highest grade: '+Math.max(...g.map(x=>x.score))+' / '+TOTAL:''}</div></div><button class="btn btn-secondary go" data-open="${id}">Open</button></li>`}).join('')}</ul></div>`;
+}
+
+/* ---------- view.php ---------- */
 function view(){
-  drawer(false);$('drawer').hidden=true;$('dtog').hidden=true;setUser();
-  const h=hist(),best=h.length?Math.max(...h.filter(x=>typeof x.score==='number').map(x=>x.score),0):null;
-  app.innerHTML=crumb+actHeader+`<div class="activity-dates"><div><strong>Opened:</strong> ${esc(longDate(new Date().setHours(8,0,0,0)))}</div></div>
+  hideDrawer();setUser();
+  const h=S.history||[],g=h.filter(x=>typeof x.score==='number');
+  app.innerHTML=crumb()+actHeader()+`<div class="activity-dates"><div><strong>Opened:</strong> ${esc(longDate(new Date().setHours(8,0,0,0)))}</div></div>
   <div class="intro"><p>The exam covers lectures 1 to 8. It has 19 questions: 14 multiple choice and 5 short answer. Questions are shown one per page and you cannot return to a previous question.</p><p>The exam runs in full screen. Leaving the quiz window is recorded and reported with your attempt.</p></div>
   <div class="quizinfo"><p>Attempts allowed: Unlimited</p><p>Time limit: 45 mins</p><p>Grading method: Highest grade</p></div>
-  ${h.length?`<h3 class="attempts">Summary of your previous attempts</h3><table class="generaltable"><thead><tr><th>Attempt</th><th>State</th><th>Marks / ${TOTAL}.00</th></tr></thead><tbody>${h.map((x,i)=>`<tr><td>${i+1}</td><td>Finished<span class="statedetails">Submitted ${esc(longDate(x.at))}</span></td><td>${typeof x.score==='number'?x.score.toFixed(2):'Not yet graded'}</td></tr>`).join('')}</tbody></table>
-  ${best!==null&&h.some(x=>typeof x.score==='number')?`<div class="feedback">Highest grade: ${best.toFixed(2)} / ${TOTAL}.00.</div>`:''}`:''}
+  ${h.length?`<h3 class="attempts">Summary of your previous attempts</h3><table class="generaltable"><thead><tr><th>Attempt</th><th>State</th><th>Marks / ${TOTAL}.00</th><th>Review</th></tr></thead><tbody>${h.map((x,i)=>`<tr><td>${i+1}</td><td>Finished<span class="statedetails">Submitted ${esc(longDate(x.at))}</span></td><td>${typeof x.score==='number'?x.score.toFixed(2):'Not yet graded'}</td><td>${x.review?`<a href="#" data-review="${i}">Review</a>`:'Not permitted'}</td></tr>`).join('')}</tbody></table>
+  ${g.length?`<div class="feedback">Highest grade: ${Math.max(...g.map(x=>x.score)).toFixed(2)} / ${TOTAL}.00.</div>`:''}`:''}
   <div class="quizattempt"><button class="btn btn-primary" data-go="attempt">${h.length?'Re-attempt quiz':'Attempt quiz'}</button></div>`;
 }
+function openExam(id){E=id;S=loadS(id);if(!S.history)S.history=[];if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);show();}
+
+/* ---------- attempt ---------- */
 function startAttempt(name){
-  const ver=['A','B','C'][Math.floor(Math.random()*3)],qs=V[ver];
+  const qs=EXAMS[E].qs;
   const order=[...shuffle(qs.filter(q=>q.t==='mc')).map(q=>q.id),...shuffle(qs.filter(q=>q.t==='fill')).map(q=>q.id)];
   const opt={};qs.forEach(q=>{if(q.t==='mc')opt[q.id]=shuffle([0,1,2,3]);});
   const t=now();
-  S={name,ver,order,opt,ans:{},flag:{},start:t,deadline:t+DURATION*1000,log:[],page:0,id:t.toString(36)+Math.random().toString(36).slice(2,8),view:'q',history:hist(),pending:null};
+  S={name,order,opt,ans:{},flag:{},start:t,deadline:t+DURATION*1000,log:[],page:0,id:t.toString(36)+Math.random().toString(36).slice(2,8),view:'q',history:S.history||[],pending:null};
   save();goFS();show();
 }
-const qById=id=>V[S.ver].find(q=>q.id===id);
-const answered=id=>S.ans[id]!==undefined&&S.ans[id]!=='';
 function navBlock(){
-  $('qnb').innerHTML=S.order.map((id,i)=>`<span class="qnbutton${answered(id)?' answersaved':' notyetanswered'}${S.view==='q'&&i===S.page?' thispage':''}${S.flag[id]?' flagged':''}" title="${answered(id)?'Answer saved':'Not yet answered'}"><span class="thispageholder"></span><span class="trafficlight"></span><span class="num">${i+1}</span><span class="flagstate"></span><span class="accesshide">${answered(id)?'Answer saved':'Not yet answered'}</span></span>`).join('');
+  $('qnb').innerHTML=S.order.map((id,i)=>`<span class="qnbutton${answered(id)?' answersaved':' notyetanswered'}${S.view==='q'&&i===S.page?' thispage':''}${S.flag[id]?' flagged':''}" title="${answered(id)?'Answer saved':'Not yet answered'}"><span class="thispageholder"></span><span class="trafficlight"></span><span class="num">${i+1}</span><span class="flagstate"></span></span>`).join('');
+  $('othernav').innerHTML='<a data-go="summary" role="button" tabindex="0">Finish attempt ...</a>';
 }
 function timer(){return `<div id="quiz-timer-wrapper"><div id="exit-count" class="exit-count" role="status" aria-live="polite" dir="rtl" lang="ar"${S.log.length?'':' hidden'}>محاولات الخروج: <b>${S.log.length}</b></div><div id="quiz-timer" role="timer"><span>Time left</span><span id="quiz-time-left">${fmtT((S.deadline-now())/1000)}</span><button class="btn btn-secondary" id="toggle-timer" type="button">Hide</button></div></div>`;}
 function show(){
-  if(!S||!S.order)return view();
-  setUser();$('drawer').hidden=false;if(!document.body.dataset.dinit){document.body.dataset.dinit=1;drawer(window.innerWidth>=992);}else $('dtog').hidden=false;
+  if(!E)return course();
+  if(!S.order)return view();
+  setUser();$('drawer').hidden=false;if(!document.body.dataset.dinit){document.body.dataset.dinit=1;drawer(window.innerWidth>=992);}
   navBlock();
   if(S.view==='sum')return summary();
   const id=S.order[S.page],q=qById(id),a=S.ans[id],n=S.page+1,done=answered(id);
-  let body;
-  if(q.t==='mc'){
-    body=`<div class="ablock"><div class="prompt">Select one:</div><div class="answer">${S.opt[id].map((oi,k)=>`<div class="r${k%2}"><label><input type="radio" name="q_answer" value="${oi}" ${a===oi?'checked':''}><span class="answernumber">${LET[k]}.</span><span class="ans">${esc(q.o[oi])}</span></label></div>`).join('')}</div>${done?'<div class="clearchoice"><a role="button" tabindex="0" data-go="clear">Clear my choice</a></div>':''}</div>`;
-  }else{
-    body=`<div class="ablock short"><label for="fa">Answer:</label><input type="text" class="form-control" id="fa" autocomplete="off" spellcheck="false" size="30" value="${done?esc(a):''}"></div>`;
-  }
-  const code=q.code?`<pre>${esc(q.code)}</pre>`:'';
-  app.innerHTML=crumb+timer()+`<div class="que ${q.t==='mc'?'multichoice':'shortanswer'}">
+  const body=q.t==='mc'
+    ?`<div class="ablock"><div class="prompt">Select one:</div><div class="answer">${S.opt[id].map((oi,k)=>`<div class="r${k%2}"><label><input type="radio" name="q_answer" value="${oi}" ${a===oi?'checked':''}><span class="answernumber">${LET[k]}.</span><span class="ans">${esc(q.o[oi])}</span></label></div>`).join('')}</div>${done?'<div class="clearchoice"><a role="button" tabindex="0" data-go="clear">Clear my choice</a></div>':''}</div>`
+    :`<div class="ablock short"><label for="fa">Answer:</label><input type="text" class="form-control" id="fa" autocomplete="off" spellcheck="false" size="30" value="${done?esc(a):''}"></div>`;
+  app.innerHTML=crumb()+timer()+`<div class="que ${q.t==='mc'?'multichoice':'shortanswer'}">
   <div class="info"><h3 class="no">Question <span class="qno">${n}</span></h3><div class="state">${done?'Answer saved':'Not yet answered'}</div><div class="grade">Marked out of 1.00</div><button type="button" class="questionflag" data-go="flag">${S.flag[id]?FLAGON+' Remove flag':FLAG+' Flag question'}</button></div>
-  <div class="content"><div class="formulation"><div class="qtext"><p>${esc(q.q)}</p>${code}</div>${body}</div></div></div>
+  <div class="content"><div class="formulation"><div class="qtext"><p>${esc(q.q)}</p>${q.code?`<pre>${esc(q.code)}</pre>`:''}</div>${body}</div></div></div>
   <div class="submitbtns">${S.page<S.order.length-1?'<button class="btn btn-primary" data-go="next">Next page</button>':'<button class="btn btn-primary" data-go="summary">Finish attempt ...</button>'}</div>`;
   tick();
 }
 function summary(){
   const miss=S.order.filter(id=>!answered(id)).length;
-  app.innerHTML=crumb+timer()+`<h2 style="font-size:1.40625rem;margin:0 0 1rem">Summary of attempt</h2>
+  app.innerHTML=crumb()+timer()+`<h2 style="font-size:1.40625rem;margin:0 0 1rem">Summary of attempt</h2>
   <table class="generaltable"><thead><tr><th>Question</th><th>Status</th></tr></thead><tbody>${S.order.map((id,i)=>`<tr><td>${i+1}${S.flag[id]?' '+FLAGON:''}</td><td>${answered(id)?'Answer saved':'Not yet answered'}</td></tr>`).join('')}</tbody></table>
   <div class="quizattempt"><button class="btn btn-secondary" data-go="back">Return to attempt</button></div>
   <div style="text-align:center;margin-bottom:1rem">This attempt must be submitted by ${esc(longDate(S.deadline))}.</div>
@@ -312,93 +275,110 @@ function summary(){
   tick();
 }
 function collect(){
-  if(!S||!S.order||S.view!=='q')return;
+  if(!inAttempt()||S.view!=='q')return;
   const id=S.order[S.page],q=qById(id);
   if(q.t==='fill'){const el=$('fa');if(el){const v=norm(el.value);if(v)S.ans[id]=v;else delete S.ans[id];}}
   save();
 }
 
-/* submit */
-async function submit(auto){
-  if(!S||!S.order||S.submitting)return;
+/* ---------- submit + review ---------- */
+function submit(auto){
+  if(!inAttempt())return;
   collect();
   if(away){addLog(away);away=null;}
   S.submitting=true;S.end=Math.min(now(),S.deadline);
-  S.pending={attemptId:S.id,name:S.name,version:S.ver,answers:S.ans,start:S.start,end:S.end,durationSec:Math.round((S.end-S.start)/1000),exits:S.log.length,log:S.log,auto:!!auto};
-  save();exitFS();$('mConfirm').hidden=true;
-  drawer(false);$('drawer').hidden=true;$('dtog').hidden=true;
-  app.innerHTML=crumb+`<p id="stat">Submitting your attempt. Please do not close this page.</p>`;
+  S.pending={exam:E,attemptId:S.id,name:S.name,answers:S.ans,start:S.start,end:S.end,durationSec:Math.round((S.end-S.start)/1000),exits:S.log.length,log:S.log,auto:!!auto};
+  save();exitFS();$('mConfirm').hidden=true;hideDrawer();
+  app.innerHTML=crumb()+`<p id="stat">Submitting your attempt. Please do not close this page.</p>`;
   send();
 }
 let retryT=null;
 async function send(){
   clearTimeout(retryT);
   const p=S&&S.pending;if(!p)return;
-  if(!SCRIPT_URL){finish(null);return;}
+  if(!SCRIPT_URL){finish(null,null);return;}
   try{
     const r=await fetch(SCRIPT_URL,{method:'POST',body:JSON.stringify(p)});
     const j=await r.json();
     if(!j||!j.ok)throw new Error('server');
-    finish(Number(j.score));
+    finish(Number(j.score),j.review||null);
   }catch(e){
     const st=$('stat');if(st)st.innerHTML='The connection to the server was lost. Your answers are saved on this device and will be submitted automatically. Please keep this page open. <button class="btn btn-secondary" id="rt">Try again</button>';
     retryT=setTimeout(send,15000);
   }
 }
-function finish(score){
-  const p=S.pending,name=S.name,h=hist().concat([{score:score===null?null:score,at:p.end}]);
-  S={name,history:h};save();view();
+function finish(score,review){
+  const p=S.pending;
+  const rec={score:score===null?null:score,at:p.end,start:p.start,dur:p.durationSec,exits:p.exits,order:S.order,opt:S.opt,ans:S.ans,review};
+  S={name:S.name,history:(S.history||[]).concat([rec])};save();
+  if(review)showReview(S.history.length-1);else view();
+}
+function showReview(i){
+  const r=S.history[i],qs=EXAMS[E].qs,rv={};(r.review||[]).forEach(x=>rv[x.id]=x);
+  hideDrawer();setUser();window.scrollTo(0,0);
+  const order=r.order||qs.map(q=>q.id);
+  app.innerHTML=crumb()+`<table class="reviewsummary"><tbody>
+  <tr><th>Started on</th><td>${esc(longDate(r.start||r.at))}</td></tr><tr><th>State</th><td>Finished</td></tr><tr><th>Completed on</th><td>${esc(longDate(r.at))}</td></tr>
+  <tr><th>Time taken</th><td>${esc(dur(r.dur||0))}</td></tr><tr><th>Marks</th><td>${r.score.toFixed(2)}/${TOTAL}.00</td></tr><tr><th>Grade</th><td><b>${(r.score/TOTAL*10).toFixed(2)}</b> out of 10.00 (<b>${Math.round(r.score/TOTAL*100)}</b>%)</td></tr></tbody></table>
+  ${order.map((id,n)=>{const q=qs.find(x=>x.id===id),x=rv[id]||{},a=r.ans?r.ans[id]:undefined,has=a!==undefined&&a!=='';
+    const st=x.ok?'correct':has?'incorrect':'notanswered',stTxt=x.ok?'Correct':has?'Incorrect':'Not answered';
+    let body='';
+    if(q.t==='mc'){const ord=(r.opt&&r.opt[id])||[0,1,2,3];body=`<div class="ablock"><div class="prompt">Select one:</div><div class="answer">${ord.map((oi,k)=>{const mine=a===oi,right=x.correct===oi;return `<div class="${right?'r-correct':mine?'r-wrong':''}"><label><input type="radio" disabled ${mine?'checked':''}><span class="answernumber">${LET[k]}.</span><span class="ans">${esc(q.o[oi])}</span>${mine?`<span class="mark">${right?'✓':'✗'}</span>`:''}</label></div>`}).join('')}</div></div>`;}
+    else body=`<div class="your-answer">Answer: ${has?`<code>${esc(a)}</code> <span class="${x.ok?'ok-ic':'no-ic'}">${x.ok?'✓':'✗'}</span>`:'<i>(no answer)</i>'}</div>`;
+    const right=q.t==='mc'?(x.correct!=null?q.o[x.correct]:''):(x.correct||'');
+    return `<div class="que ${st}"><div class="info"><h3 class="no">Question <span class="qno">${n+1}</span></h3><div class="state st-${st}">${stTxt}</div><div class="grade">Mark ${x.ok?'1.00':'0.00'} out of 1.00</div></div>
+    <div class="content"><div class="formulation"><div class="qtext"><p>${esc(q.q)}</p>${q.code?`<pre>${esc(q.code)}</pre>`:''}</div>${body}</div>
+    ${x.ok?'':`<div class="outcome"><p class="rightanswer">The correct answer is: <b>${esc(right)}</b></p></div><div class="ar-explain" dir="rtl" lang="ar"><b>${has?'وين كان الغلط؟':'ما جاوبت على هالسؤال'}</b>${esc(x.ex||'')}</div>`}</div></div>`;}).join('')}
+  <div class="submitbtns"><button class="btn btn-primary" data-go="view">Finish review</button></div>`;
 }
 
-/* proctoring */
+/* ---------- proctoring ---------- */
 let fsOn=false,away=null;
-const active=()=>S&&S.order&&!S.submitting;
 function goFS(){try{const p=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();if(p&&p.then)p.then(()=>fsOn=true).catch(()=>fsOn=false);}catch(e){fsOn=false}}
 function exitFS(){try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}}
-// one physical exit can fire several signals (blur, hidden tab, fullscreen exit, reload):
-// events that start within 1.5 s of the previous one ending are merged into a single exit
+// one physical exit can fire several signals: events within 1.5 s of the previous one are merged
 function addLog(e){
-  const L=S.log,last=L[L.length-1];
-  const lastEnd=last?last.t+(last.d||0)*1000:-1e15;
-  if(last&&e.t-lastEnd<1500){
-    e.r.forEach(r=>{if(!last.r.includes(r))last.r.push(r);});
-    if(e.d!=null)last.d=Math.max(last.d||0,Math.round((e.t+e.d*1000-last.t)/1000));
-  }else L.push(e);
+  const L=S.log,last=L[L.length-1],lastEnd=last?last.t+(last.d||0)*1000:-1e15;
+  if(last&&e.t-lastEnd<1500){e.r.forEach(r=>{if(!last.r.includes(r))last.r.push(r);});if(e.d!=null)last.d=Math.max(last.d||0,Math.round((e.t+e.d*1000-last.t)/1000));}
+  else L.push(e);
 }
-function goAway(r){if(!active())return;if(away){if(!away.r.includes(r))away.r.push(r);return;}away={t:now(),q:S.page+1,r:[r],d:null};}
-function back(){if(!away||document.hidden||!active())return;away.d=Math.round((now()-away.t)/1000);addLog(away);away=null;save();warn();}
+function goAway(r){if(!inAttempt())return;if(away){if(!away.r.includes(r))away.r.push(r);return;}away={t:now(),q:S.page+1,r:[r],d:null};}
+function back(){if(!away||document.hidden||!inAttempt())return;away.d=Math.round((now()-away.t)/1000);addLog(away);away=null;save();warn();}
 function warn(){const el=$('exit-count');if(el){el.hidden=!S.log.length;el.querySelector('b').textContent=S.log.length;}}
 document.addEventListener('visibilitychange',()=>document.hidden?goAway('tab'):back());
 window.addEventListener('blur',()=>goAway('window'));
 window.addEventListener('focus',back);
-document.addEventListener('fullscreenchange',()=>{if(document.fullscreenElement){fsOn=true;return;}if(fsOn&&active()){fsOn=false;addLog({t:now(),q:S.page+1,r:['fullscreen'],d:null});save();warn();}});
-window.addEventListener('pagehide',()=>{if(away&&S){addLog(away);away=null;save();}});
-window.addEventListener('beforeunload',e=>{if(active()){e.preventDefault();e.returnValue='';}});
-['copy','cut','paste','contextmenu','dragstart'].forEach(t=>document.addEventListener(t,e=>{if(active())e.preventDefault();}));
-document.addEventListener('keydown',e=>{if(!active())return;const k=(e.key||'').toLowerCase();if((e.ctrlKey||e.metaKey)&&['c','v','x','p','s','u'].includes(k))e.preventDefault();if(k==='f12')e.preventDefault();});
-// any click during the attempt silently returns the page to full screen
-document.addEventListener('pointerdown',()=>{if(active()&&!document.fullscreenElement)goFS();},true);
+document.addEventListener('fullscreenchange',()=>{if(document.fullscreenElement){fsOn=true;return;}if(fsOn&&inAttempt()){fsOn=false;addLog({t:now(),q:S.page+1,r:['fullscreen'],d:null});save();warn();}});
+window.addEventListener('pagehide',()=>{if(away&&S&&S.log){addLog(away);away=null;save();}});
+window.addEventListener('beforeunload',e=>{if(inAttempt()){e.preventDefault();e.returnValue='';}});
+['copy','cut','paste','contextmenu','dragstart'].forEach(t=>document.addEventListener(t,e=>{if(inAttempt())e.preventDefault();}));
+document.addEventListener('keydown',e=>{if(!inAttempt())return;const k=(e.key||'').toLowerCase();if((e.ctrlKey||e.metaKey)&&['c','v','x','p','s','u'].includes(k))e.preventDefault();if(k==='f12')e.preventDefault();});
+document.addEventListener('pointerdown',()=>{if(inAttempt()&&!document.fullscreenElement)goFS();},true);
 
-/* timer */
+/* ---------- timer ---------- */
 let timerHidden=false;
 function tick(){
-  if(!active())return;
+  if(!inAttempt())return;
   const left=(S.deadline-now())/1000,el=$('quiz-time-left'),box=$('quiz-timer');
   if(el){el.textContent=fmtT(left);el.style.visibility=timerHidden?'hidden':'visible';box.classList.toggle('timeleft-low',left<60);const tb=$('toggle-timer');if(tb)tb.textContent=timerHidden?'Show':'Hide';}
   if(left<=0)submit(true);
 }
 setInterval(tick,500);
 
-/* events */
+/* ---------- events ---------- */
 document.addEventListener('click',e=>{
   const x=e.target.closest('[data-x]');if(x){$(x.dataset.x).hidden=true;return;}
   if(e.target.closest('#dtog button')){drawer(true);return;}
-  if(e.target.closest('#dclose')){drawer(false);$('dtog').hidden=!(S&&S.order);return;}
+  if(e.target.closest('#dclose')){drawer(false);return;}
   if(e.target.closest('#toggle-timer')){timerHidden=!timerHidden;tick();return;}
   if(e.target.id==='rt'){send();return;}
+  const o=e.target.closest('[data-open]');if(o){e.preventDefault();openExam(o.dataset.open);return;}
+  const rv=e.target.closest('[data-review]');if(rv){e.preventDefault();showReview(+rv.dataset.review);return;}
   const b=e.target.closest('[data-go]');if(!b)return;
   const g=b.dataset.go;
-  if(g==='attempt'){$('mStart').hidden=false;$('er').textContent='';$('nm').value=(S&&S.name)||'';$('nm').focus();}
+  if(g==='course'){e.preventDefault();if(inAttempt())return;history.replaceState(null,'',location.pathname);course();}
+  else if(g==='view'){e.preventDefault();if(!inAttempt())view();}
+  else if(g==='attempt'){$('mStart').hidden=false;$('er').textContent='';$('nm').value=S.name||'';$('nm').focus();}
   else if(g==='next'){collect();S.page++;save();show();window.scrollTo(0,0);}
   else if(g==='flag'){collect();const id=S.order[S.page];S.flag[id]=!S.flag[id];save();show();}
   else if(g==='clear'){delete S.ans[S.order[S.page]];save();show();}
@@ -414,15 +394,23 @@ $('startf').addEventListener('submit',e=>{
   $('mStart').hidden=true;startAttempt(v);
 });
 $('nm').addEventListener('input',()=>{$('er').textContent='';});
-app.addEventListener('change',e=>{if(e.target.name==='q_answer'&&S){S.ans[S.order[S.page]]=+e.target.value;save();show();}});
+app.addEventListener('change',e=>{if(e.target.name==='q_answer'&&inAttempt()){S.ans[S.order[S.page]]=+e.target.value;save();show();}});
 app.addEventListener('keydown',e=>{if(e.target.id==='fa'&&e.key==='Enter'){e.preventDefault();collect();navBlock();}});
 app.addEventListener('focusout',e=>{if(e.target.id==='fa'){collect();navBlock();const st=document.querySelector('.que .state');if(st)st.textContent=answered(S.order[S.page])?'Answer saved':'Not yet answered';}});
 
-/* resume */
-S=load();
-if(S&&S.pending){S.submitting=true;app.innerHTML=crumb+`<p id="stat">Submitting your attempt. Please do not close this page.</p>`;send();}
-else if(S&&S.order){addLog({t:now(),q:S.page+1,r:['reload'],d:null});save();if(now()>=S.deadline)submit(true);else{show();warn();}}
-else view();
+/* ---------- start ---------- */
+function boot(){
+  // an attempt in progress or waiting to be sent always comes first
+  for(const id of PAGE.exams){const s=loadS(id);
+    if(s.pending){E=id;S=s;S.submitting=true;app.innerHTML=crumb()+`<p id="stat">Submitting your attempt. Please do not close this page.</p>`;send();return;}
+    if(s.order){E=id;S=s;addLog({t:now(),q:S.page+1,r:['reload'],d:null});save();if(now()>=S.deadline)submit(true);else{show();warn();}return;}}
+  const h=location.hash.slice(1);
+  if(PAGE.mode==='single')return openExam(PAGE.exams[0]);
+  if(PAGE.exams.includes(h))return openExam(h);
+  course();
+}
+window.addEventListener('hashchange',()=>{if(inAttempt())return;const h=location.hash.slice(1);if(PAGE.exams.includes(h))openExam(h);else if(PAGE.mode==='course')course();});
+boot();
 }
 </script>
 </body>
